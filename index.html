@@ -434,7 +434,7 @@
       const [svgText, rawPoints, deliveries] = await Promise.all([
         fetch(SVG_FILE).then(readTextResponse),
         fetch(POINT_FILE).then(readJSONResponse),
-        loadDeliveries()
+        loadDeliveries().catch(error => { console.warn("Entregas no disponibles:", error); return []; })
       ]);
 
       const byId = new Map();
