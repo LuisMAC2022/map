@@ -1,0 +1,12 @@
+{
+  "problema": {
+    "id": "estacionamiento",
+    "titulo": "Capacidad del estacionamiento",
+    "pregunta": "¿Cuántos vehículos puede admitir el estacionamiento y qué área se necesita para atender distintos escenarios de demanda?"
+  },
+  "modelo": "Se representará el estacionamiento como una región del plano. El modelo considerará las dimensiones de los cajones y el espacio necesario para circular. Se usarán funciones de varias variables e integrales dobles para calcular áreas en los escenarios de demanda. El programa en Python implementará el cálculo de las integrales dobles.",
+  "plan": {
+    "alcance": "El estudio se limita a un estacionamiento y a un conjunto acotado de escenarios. No evalúa todo el campus ni permite garantizar que siempre haya lugares libres.",
+    "entrega": "Una estimación de la capacidad y del área necesaria para cada escenario de demanda, con los supuestos del modelo."
+  }
+}

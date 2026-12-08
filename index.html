@@ -61,6 +61,36 @@
 
     .skip-link:focus { transform: translateY(0); }
 
+    .cover {
+      padding: clamp(1.6rem, 5vw, 4rem) clamp(1rem, 5vw, 4rem);
+      background: var(--panel);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cover-inner { max-width: 67rem; margin-inline: auto; }
+    .cover h1 {
+      font: bold clamp(2.25rem, 6vw, 4.5rem)/1.05 Georgia, serif;
+      letter-spacing: -.035em;
+      margin: .4rem 0 .75rem;
+    }
+
+    .cover .intro { max-width: 56ch; color: var(--muted); line-height: 1.5; }
+    .cover h2 { margin: 1.25rem 0 .55rem; font-size: .9rem; }
+    .team {
+      columns: 2 14rem;
+      column-gap: 2rem;
+      max-width: 42rem;
+      margin: 0 0 1.15rem;
+      padding-left: 1.2rem;
+      line-height: 1.55;
+    }
+
+    .team li { break-inside: avoid; }
+    .cover .link-button { width: auto; min-height: 44px; }
+    .cover time { color: var(--muted); font-size: .85rem; }
+    .cover details { max-width: 62ch; margin-top: 1rem; color: var(--muted); }
+    .cover summary { cursor: pointer; color: var(--forest); font-size: .9rem; }
+
     .app-shell {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 390px;
@@ -110,7 +140,7 @@
 
     h1, h2, p { margin-top: 0; }
 
-    h1 {
+    .map-title {
       margin-bottom: .45rem;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.65rem, 4vw, 2.25rem);
@@ -289,6 +319,32 @@
 <body>
   <a class="skip-link" href="#contenido">Saltar al mapa</a>
 
+  <section class="cover" id="portada" aria-labelledby="cover-title">
+    <div class="cover-inner">
+      <p class="eyebrow">Universidad Nacional Autónoma de México · FES Acatlán</p>
+      <h1 id="cover-title">Proyecto final de Cálculo III</h1>
+      <p class="intro">Tres aplicaciones de Cálculo III para estudiar problemas del campus con modelos simplificados en Python y Google Colab.</p>
+      <time datetime="2026-12-10T16:00:00-06:00">Entrega: 10 de diciembre de 2026 · 16:00 h</time>
+      <h2>Integrantes</h2>
+      <ul class="team">
+        <li>Miranda Mateo Héctor Adolfo</li>
+        <li>López Blancas Tania</li>
+        <li>Marcelino Policarpo David</li>
+        <li>Martínez Arana Luis Daniel</li>
+        <li>Lara Ibarra Eduardo Federico</li>
+        <li>Carrillo Acevedo Michelle</li>
+        <li>Mendoza Guerrero Diego</li>
+        <li>Soria Zepeda Valeria Ivonne</li>
+      </ul>
+      <a class="link-button" href="#contenido">Ver mapa de problemas</a>
+      <details>
+        <summary>Criterios de la entrega</summary>
+        <p>Los procedimientos de Cálculo III se programarán en Python sin delegar las derivadas, integrales u optimización a bibliotecas. Se podrán usar funciones auxiliares para operaciones, datos, gráficas y sistemas de ecuaciones.</p>
+        <p>La entrega prevista incluye tres programas en Colab y un informe en LaTeX (fuente y PDF) que justifique los métodos y distinga las mediciones de los supuestos.</p>
+      </details>
+    </div>
+  </section>
+
   <div class="app-shell">
     <main id="contenido" class="map-stage" aria-label="Mapa de problemas de Cálculo 3" tabindex="-1"></main>
 
@@ -296,8 +352,7 @@
       <header>
         <a class="back" href="legacy/proyectos.html">← Proyectos hermanos</a>
         <p class="eyebrow" style="margin-top:1rem">FES Acatlán · Cálculo 3</p>
-        <h1 id="map-title">Mapa de problemas</h1>
-        <p>Proyecto final · Entrega el 10 de diciembre de 2026</p>
+        <h2 class="map-title" id="map-title">Mapa de problemas</h2>
       </header>
       <section aria-labelledby="filters-title">
         <h2 id="filters-title">Filtrar por categoría</h2>
@@ -332,6 +387,7 @@
       ["Estacionamiento", ["estacionamiento", "estacionamiento", "E"]]
     ]);
     const coordsMode = new URLSearchParams(location.search).get("coords") === "1";
+    if (coordsMode) document.querySelector("#portada").hidden = true;
     const stage = document.querySelector("#contenido");
     const initialInfo = document.querySelector("#info").innerHTML;
     const filters = document.querySelector("#filters");

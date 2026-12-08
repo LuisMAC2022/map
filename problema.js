@@ -124,6 +124,21 @@ function ai(item) {
   return record;
 }
 
+function renderMath() {
+  renderMathInElement(report, { delimiters: [
+    { left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }
+  ], throwOnError: false });
+}
+
+function showPlan(problem, data) {
+  section("Pregunta del problema", node("p", problem.pregunta));
+  section("Modelo de Cálculo III", markdown(data.modelo));
+  section("Alcance y límites", node("p", data.plan.alcance));
+  section("Entrega prevista", node("p", data.plan.entrega));
+  section("Resultados y Colab", node("p", pending));
+  renderMath();
+}
+
 async function show() {
   if (!problemIds.includes(id)) { report.textContent = "Elige un problema desde el mapa."; return; }
   const title = document.querySelector("#title");
@@ -133,6 +148,7 @@ async function show() {
   report.replaceChildren();
   const problem = data.problema || {};
   title.textContent = problem.titulo || labels[id];
+  if (data.plan && typeof data.modelo === "string") { showPlan(problem, data); return; }
   section("Pregunta y autores", node("p", problem.pregunta || "Pregunta pendiente."), node("p", Array.isArray(problem.autores) && problem.autores.length ? "Autoría · " + problem.autores.join(", ") : "Autoría pendiente."));
   section("Modelo", ...(typeof data.modelo === "string" && data.modelo.trim() ? [markdown(data.modelo)] : []));
   const results = list(data.resultados);
@@ -144,8 +160,6 @@ async function show() {
   section("Conclusión", ...(data.conclusion ? [node("p", data.conclusion)] : []));
   section("Referencias en APA", ...[...refs].map(reference));
   section("Uso de IA", ...list(data.uso_ia).map(ai));
-  renderMathInElement(report, { delimiters: [
-    { left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }
-  ], throwOnError: false });
+  renderMath();
 }
 show().catch(() => { report.textContent = pending; });

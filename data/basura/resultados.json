@@ -1,0 +1,12 @@
+{
+  "problema": {
+    "id": "basura",
+    "titulo": "Ubicación óptima de contenedores de PET",
+    "pregunta": "¿Dónde conviene colocar un número fijo de contenedores de PET para reducir la distancia desde las cafeterías cercanas?"
+  },
+  "modelo": "Las cafeterías se tomarán como puntos generadores. Se construirá una función de costo basada en las distancias y se usarán derivadas parciales, el gradiente y los criterios de mínimos para estudiar los puntos críticos y elegir ubicaciones.",
+  "plan": {
+    "alcance": "Se estudiará una zona delimitada, con pocos puntos de referencia y un número fijo de contenedores. No se medirán las cantidades realmente recolectadas ni se harán estimaciones para todo el campus.",
+    "entrega": "Un mapa de las ubicaciones elegidas y de la región que atendería cada contenedor, más una comparación con las ubicaciones actuales para estimar el ahorro en metros bajo los supuestos del modelo."
+  }
+}
