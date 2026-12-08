@@ -9,3 +9,20 @@ proyectos archivados en `legacy/`.
 
 Las fichas iniciales de agua, PET y estacionamiento describen el plan de
 trabajo. La entrega final sustituye el `resultados.json` de su carpeta.
+
+## Presentación
+
+La portada es una película corta sobre el mapa: un día en el campus, con un
+problema por escena (parada, estacionamiento, botella, charco) y al final la
+simulación completa. Se avanza deslizando o, para proyectar, con las flechas,
+espacio o AvPág; `F` activa la pantalla completa. En la escena final, tocar el
+mapa hace llegar a alguien más.
+
+- `escenas.js`: hora, título, texto y color de cada escena (compartido con las
+  páginas de problema).
+- `pelicula.js`: cámara, luz, niebla, lluvia y personajes. Los títulos de
+  apertura cubren la carga del mapa y las entregas; si algo falla, la historia
+  sigue con los textos de respaldo.
+- `capas.js`: en cada `problema.html`, cuatro capas que van de la idea (con un
+  juguete interactivo de números ilustrativos) a la fórmula, su justificación
+  y sus supuestos.

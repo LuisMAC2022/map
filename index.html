@@ -3,31 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Mapa de los problemas del proyecto final de Cálculo 3 en FES Acatlán.">
-  <title>Mapa de problemas | Cálculo 3</title>
+  <meta name="description" content="Un día en FES Acatlán contado en cuatro problemas: proyecto final de Cálculo III.">
+  <title>Un día en Acatlán | Cálculo III</title>
   <link rel="icon" href="data:,">
   <style>
     :root {
-      --paper: #f6f1e7;
-      --panel: #fffdf8;
-      --ink: #183229;
-      --muted: #647169;
-      --line: #d9d3c4;
-      --forest: #1f5b3a;
-      --forest-dark: #123d28;
-      --directo: #583e98;
-      --agua: #11638c;
-      --propuesto: #176342;
-      --estacionamiento: #384450;
-      --ochre: #c89445;
-      --clay: #a85c3b;
-      --sky: #dbe9df;
-      --shadow: 0 20px 50px rgba(28, 53, 41, .12);
+      --paper: #07090e;
+      --panel: #0e1117;
+      --panel-2: #151922;
+      --ink: #efe8d8;
+      --muted: #9ba39f;
+      --line: #252a34;
+      --forest: #8fd4a6;
+      --forest-dark: #0f2a1c;
+      --directo: #a58bff;
+      --agua: #5ec2ff;
+      --propuesto: #6fdc9a;
+      --estacionamiento: #ffb45e;
+      --ochre: #f1c27a;
+      --clay: #f0a07a;
+      --shadow: 0 30px 80px rgba(0, 0, 0, .55);
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     }
 
     * { box-sizing: border-box; }
 
-    html { color-scheme: light; }
+    html { color-scheme: dark; }
 
     body {
       margin: 0;
@@ -54,39 +56,12 @@
       transform: translateY(-160%);
       border-radius: .65rem;
       padding: .7rem .9rem;
-      color: white;
+      color: var(--ink);
       background: var(--forest-dark);
       text-decoration: none;
     }
 
     .skip-link:focus { transform: translateY(0); }
-
-    .cover {
-      padding: clamp(1.6rem, 5vw, 4rem) clamp(1rem, 5vw, 4rem);
-      background: var(--panel);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .cover-inner { max-width: 67rem; margin-inline: auto; }
-    .cover h1 {
-      font: bold clamp(2.25rem, 6vw, 4.5rem)/1.05 Georgia, serif;
-      letter-spacing: -.035em;
-      margin: .4rem 0 .75rem;
-    }
-
-    .cover .intro { max-width: 56ch; color: var(--muted); line-height: 1.5; }
-    .cover h2 { margin: 1.25rem 0 .55rem; font-size: .9rem; }
-    .team {
-      columns: 2 14rem;
-      column-gap: 2rem;
-      max-width: 42rem;
-      margin: 0;
-      padding-left: 1.2rem;
-      line-height: 1.55;
-    }
-
-    .team li { break-inside: avoid; }
-    .cover time { color: var(--muted); font-size: .85rem; }
 
     .site-footer {
       padding: 1rem clamp(1rem, 5vw, 4rem);
@@ -123,15 +98,16 @@
       place-items: center;
       overflow: auto;
       padding: 1.25rem;
-      background: #e3e3e3;
+      background: radial-gradient(ellipse at 50% 40%, #141a24, var(--paper) 75%);
     }
 
     .map-stage svg {
       width: min(100%, 1180px);
       height: auto;
       aspect-ratio: 1448 / 1086;
-      background: #e3e3e3;
-      border: 1px solid rgba(24,50,41,.2);
+      background: transparent;
+      filter: brightness(.86) saturate(.8) sepia(.25) hue-rotate(-12deg);
+      border: 1px solid var(--line);
       border-radius: 18px;
       box-shadow: var(--shadow);
       touch-action: manipulation;
@@ -161,7 +137,7 @@
 
     .map-title {
       margin-bottom: .45rem;
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: var(--serif);
       font-size: clamp(1.65rem, 4vw, 2.25rem);
       line-height: .98;
       letter-spacing: -.025em;
@@ -184,8 +160,8 @@
       border-left: 4px solid var(--ochre);
       border-radius: 0 .7rem .7rem 0;
       padding: .7rem .8rem;
-      color: #684819;
-      background: #fbf1dc;
+      color: var(--ochre);
+      background: #1f1a10;
       font-size: .76rem;
       line-height: 1.42;
     }
@@ -203,7 +179,7 @@
       border-radius: .7rem;
       padding: .7rem .78rem;
       color: var(--ink);
-      background: white;
+      background: var(--panel-2);
     }
 
     input { width: 100%; }
@@ -215,7 +191,7 @@
       align-items: center;
       justify-content: center;
       width: 100%;
-      color: white;
+      color: var(--paper);
       background: var(--forest);
       border-color: var(--forest);
       font-size: .78rem;
@@ -239,7 +215,7 @@
 
     button[data-active="true"] {
       border-color: var(--forest);
-      color: white;
+      color: var(--paper);
       background: var(--forest);
     }
 
@@ -250,7 +226,7 @@
       border: 1px solid var(--line);
       border-radius: .85rem;
       padding: .85rem;
-      background: #f9f7f0;
+      background: var(--panel-2);
     }
 
     .info-card h2 { margin: 0; font-size: 1rem; }
@@ -264,7 +240,7 @@
       gap: .22rem;
       width: 100%;
       text-align: left;
-      background: white;
+      background: var(--panel-2);
     }
 
     .result-card:hover,
@@ -273,7 +249,7 @@
     .result-card[data-active="true"] {
       box-shadow: inset 4px 0 0 var(--forest);
       color: var(--ink);
-      background: #f3f8f3;
+      background: #13221a;
     }
 
     .result-card strong { font-size: .82rem; }
@@ -282,15 +258,15 @@
     .marker { cursor: pointer; }
 
     .marker circle {
-      stroke: white;
+      stroke: var(--paper);
       stroke-width: 2;
       vector-effect: non-scaling-stroke;
-      filter: drop-shadow(0 3px 3px rgba(18,61,40,.3));
+      filter: drop-shadow(0 0 6px var(--pin));
     }
 
     .marker circle { fill: var(--pin); }
     .marker text {
-      fill: white;
+      fill: var(--paper);
       font: 800 27px system-ui, sans-serif;
       text-anchor: middle;
       dominant-baseline: central;
@@ -300,7 +276,7 @@
 
     .marker:focus-visible circle,
     .marker[data-active="true"] circle {
-      stroke: #ffd77a;
+      stroke: #fff6dc;
       stroke-width: 4;
     }
 
@@ -333,31 +309,260 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
     }
+
+    /* ---------- Película ---------- */
+    .film { position: relative; background: #05070d; color: var(--ink); }
+    .film[hidden] { display: none; }
+    .stage {
+      position: sticky; top: 0;
+      height: 100vh; height: 100svh;
+      overflow: hidden;
+      background: #05070d;
+      cursor: default;
+    }
+    .film[data-escena="todos"] .stage, .film[data-escena="creditos"] .stage { cursor: crosshair; }
+    .world {
+      position: absolute; left: 0; top: 0;
+      width: 1448px; height: 1086px;
+      transform-origin: 0 0;
+      transition: transform 2.8s cubic-bezier(.65, .02, .2, 1);
+    }
+    .world.instant { transition: none; }
+    .world .map {
+      display: block; width: 1448px; height: 1086px; transition: filter 2.8s ease;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent), linear-gradient(transparent, #000 12%, #000 88%, transparent);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent), linear-gradient(transparent, #000 12%, #000 88%, transparent);
+      mask-composite: intersect;
+    }
+    .no-map .world .map { visibility: hidden; }
+    .world .fog, .world .actors { position: absolute; inset: 0; width: 1448px; height: 1086px; }
+    .world .fog { pointer-events: none; transition: opacity 4s ease; }
+    .no-map .world .fog { display: none; }
+
+    .rain { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.6s ease; pointer-events: none; }
+    .rain.on { opacity: 1; }
+
+    .grade {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 80% 70% at 62% 50%, transparent 35%, rgba(3, 4, 8, .7)),
+        linear-gradient(90deg, rgba(5, 7, 13, .88) 0, rgba(5, 7, 13, .5) 32%, transparent 56%);
+    }
+    .film[data-escena="titulo"] .grade, .film[data-escena="creditos"] .grade {
+      background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(5, 7, 13, .35), rgba(3, 4, 8, .85));
+    }
+    .grain {
+      position: absolute; inset: -50%; pointer-events: none; opacity: .09; mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      animation: grain .9s steps(4) infinite;
+    }
+    @keyframes grain {
+      0% { transform: translate(0, 0); } 25% { transform: translate(-3%, 2%); }
+      50% { transform: translate(2%, -3%); } 75% { transform: translate(-2%, -1%); } 100% { transform: translate(1%, 3%); }
+    }
+
+    .bar {
+      position: absolute; left: 0; right: 0; z-index: 3;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      height: 7vh; height: 7svh;
+      padding: 0 clamp(1rem, 4vw, 3rem);
+      background: #000;
+      color: rgba(239, 232, 216, .5);
+      font: .66rem/1 var(--mono); letter-spacing: .2em; text-transform: uppercase;
+      transition: height 2s cubic-bezier(.65, .02, .2, 1);
+    }
+    .bar.top { top: 0; }
+    .bar.bottom { bottom: 0; }
+    .film[data-escena="titulo"] .bar { height: 13vh; height: 13svh; }
+    .clock time { color: var(--ink); font-size: 1.05rem; letter-spacing: .12em; }
+    .chapters { display: flex; gap: .45rem; pointer-events: auto; }
+    .chapters button {
+      width: .5rem; height: .5rem; padding: 0; border: 0; border-radius: 1rem;
+      background: rgba(239, 232, 216, .25); cursor: pointer;
+      transition: width .5s ease, background .5s ease;
+    }
+    .chapters button[aria-current="true"] { width: 1.6rem; background: var(--ochre); }
+    .chapters button:focus-visible { outline-offset: 3px; }
+
+    .beats { position: relative; z-index: 2; margin-top: -100vh; margin-top: -100svh; pointer-events: none; }
+    .beat { min-height: 165vh; min-height: 165svh; padding: 30svh clamp(1.25rem, 7vw, 7rem) 0; }
+    .beat .card {
+      position: sticky; top: 24vh; top: 24svh;
+      max-width: 31rem;
+      pointer-events: auto;
+      opacity: 0; transform: translateY(1.6rem); filter: blur(8px);
+      transition: opacity 1.1s ease .45s, transform 1.4s cubic-bezier(.2, .7, .2, 1) .45s, filter 1.1s ease .45s;
+    }
+    .beat.is-active .card { opacity: 1; transform: none; filter: none; }
+    .beat .kicker {
+      margin: 0 0 1rem; color: var(--accent, var(--ochre));
+      font: .7rem/1.4 var(--mono); letter-spacing: .2em; text-transform: uppercase;
+    }
+    .beat h1, .beat h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.02em; }
+    .beat h2 { margin: 0 0 1.2rem; font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: .95; font-style: italic; }
+    .beat .linea { margin: 0 0 .8rem; max-width: 36ch; color: rgba(239, 232, 216, .86); font-size: clamp(1rem, 1.5vw, 1.15rem); line-height: 1.6; }
+    .beat .pregunta { margin: 1.4rem 0 0; color: var(--accent, var(--ochre)); font: 1.4rem/1.3 var(--serif); }
+    .beat .formal { margin: 1.1rem 0 0; color: var(--muted); font-size: .8rem; }
+    .beat .formal span { color: var(--ink); }
+    .beat .more, .beat .to-map {
+      display: inline-block; margin-top: 1.5rem; padding-bottom: .2rem;
+      color: var(--ink); font-size: .85rem; text-decoration: none;
+      border-bottom: 1px solid var(--accent, var(--ochre));
+    }
+    .beat .more:hover, .beat .to-map:hover { color: var(--accent, var(--ochre)); }
+    .beat .hint { margin-top: 1.4rem; color: var(--muted); font: .7rem/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; animation: breathe 2.6s ease-in-out infinite; }
+    @keyframes breathe { 50% { opacity: .4; } }
+
+    .opening { display: grid; place-items: center; min-height: 100vh; min-height: 100svh; padding-top: 0; text-align: center; }
+    .opening .card { position: static; max-width: 50rem; }
+    .opening h1 { margin: 0 0 1.4rem; font-size: clamp(3.2rem, 11vw, 8.5rem); line-height: .9; }
+    .opening h1 em { color: var(--ochre); }
+    .opening .sub { margin: 0 auto; max-width: 34ch; color: rgba(239, 232, 216, .8); font: italic 1.25rem/1.5 var(--serif); }
+    .opening [class*="reveal-"] { opacity: 0; animation: rise 1.6s cubic-bezier(.2, .7, .2, 1) forwards; }
+    .opening .reveal-1 { animation-delay: .3s; } .opening .reveal-2 { animation-delay: 1s; }
+    .opening .reveal-3 { animation-delay: 1.9s; } .opening .reveal-4 { animation-delay: 2.6s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(1rem); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+    .loading { display: grid; justify-items: center; gap: .8rem; margin-top: 2.6rem; color: var(--muted); font: .7rem/1.4 var(--mono); letter-spacing: .16em; text-transform: uppercase; }
+    .loading-bar { width: 11rem; height: 1px; background: rgba(239, 232, 216, .15); transition: opacity 1s ease; }
+    .loading-bar i { display: block; height: 100%; background: var(--ochre); transform: scaleX(0); transform-origin: left; transition: transform .7s ease; }
+    .is-ready .loading-bar { opacity: 0; }
+    .is-ready .loading-status { color: var(--ink); animation: breathe 2.6s ease-in-out infinite; }
+
+    .credits { min-height: 150vh; min-height: 150svh; padding-top: 12svh; text-align: center; }
+    .credits .card { top: 12svh; max-width: 40rem; margin-inline: auto; }
+    .credits .team { margin: 0 0 2rem; padding: 0; list-style: none; font: 1.35rem/1.75 var(--serif); }
+    .finale .card { max-width: 30rem; }
+
+    .actors .beacon { opacity: 0; transition: opacity 1.6s ease; }
+    .actors .beacon.lit { opacity: .55; }
+    .actors .beacon.active, .film[data-escena="todos"] .beacon.lit, .film[data-escena="creditos"] .beacon.lit { opacity: 1; }
+    .beacon .core { fill: var(--c); stroke: #05070d; stroke-width: 1.5; }
+    .beacon .halo { fill: var(--c); transform-box: fill-box; transform-origin: center; animation: halo 2.6s ease-out infinite; }
+    @keyframes halo { from { transform: scale(.4); opacity: .6; } to { transform: scale(2.4); opacity: 0; } }
+    .beacon text {
+      fill: #fff6dc; font: italic var(--label, 14px) var(--serif); text-anchor: middle;
+      paint-order: stroke; stroke: rgba(5, 7, 13, .75); stroke-width: .8px;
+      opacity: 0; transition: opacity 1.2s ease;
+    }
+    .beacon.active text, .film[data-escena="todos"] .beacon text { opacity: 1; }
+    .agents .hero { filter: drop-shadow(0 0 3px #fff6dc) drop-shadow(0 0 9px #ffd98a); }
+    .agents .guest { filter: drop-shadow(0 0 4px #fff6dc); }
+    .agents .searching { fill: #ff8a5e; }
+    .agents .litter { fill: #6fdc9a; }
+    .actors .water { fill: rgba(94, 194, 255, .32); stroke: rgba(170, 225, 255, .55); stroke-width: 1; }
+    .actors .ring { fill: none; stroke: rgba(225, 242, 255, .85); stroke-width: 1; }
+    .links path { fill: none; stroke: rgba(255, 246, 220, .6); stroke-width: 1.6; stroke-dasharray: .008 .008; stroke-dashoffset: 1; opacity: 0; transition: opacity 2s ease; }
+    .links.on path { opacity: 1; animation: flow 40s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset: 0; } }
+    .noscript { padding: 2rem; text-align: center; }
+
+    @media (max-width: 760px) {
+      .grade { background: radial-gradient(ellipse 90% 60% at 50% 32%, transparent 30%, rgba(3, 4, 8, .6)), linear-gradient(0deg, rgba(5, 7, 13, .96) 0, rgba(5, 7, 13, .86) 50%, transparent 70%); }
+      .bar { height: 5svh; font-size: .58rem; }
+      .bar .keys { display: none; }
+      .bar.bottom { justify-content: center; }
+      .beat { padding: 40svh 1.1rem 0; }
+      .beat .card { top: 44svh; }
+      .beat h2 { font-size: 2.4rem; margin-bottom: .8rem; }
+      .beat .linea { font-size: .98rem; margin-bottom: .5rem; }
+      .beat .pregunta { font-size: 1.15rem; margin-top: .8rem; }
+      .beat .more { margin-top: 1rem; }
+      .opening .card { top: auto; }
+      .credits .card { top: 8svh; }
+      .credits .team { font-size: 1.1rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .world, .world .map, .world .fog, .bar, .beat .card { transition: none !important; }
+      .beat .card { filter: none; transform: none; }
+      .grain, .beacon .halo, .links.on path { animation: none; }
+      .opening [class*="reveal-"] { animation: none; opacity: 1; }
+    }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al mapa</a>
 
-  <section class="cover" id="portada" aria-labelledby="cover-title">
-    <div class="cover-inner">
-      <p class="eyebrow">Universidad Nacional Autónoma de México · FES Acatlán</p>
-      <h1 id="cover-title">Proyecto final de Cálculo III</h1>
-      <p class="intro">Cuatro aplicaciones de Cálculo III para estudiar problemas del campus con modelos simplificados en Python y Google Colab.</p>
-      <time datetime="2026-12-10T16:00:00-06:00">Entrega: 10 de diciembre de 2026 · 16:00 h</time>
-      <h2>Integrantes</h2>
-      <ul class="team">
-        <li>Miranda Mateo Héctor Adolfo</li>
-        <li>López Blancas Tania</li>
-        <li>Marcelino Policarpo David</li>
-        <li>Martínez Arana Luis Daniel</li>
-        <li>Lara Ibarra Eduardo Federico</li>
-        <li>Carrillo Acevedo Michelle</li>
-        <li>Mendoza Guerrero Diego</li>
-        <li>Soria Zepeda Valeria Ivonne</li>
-        <li>Pineda González Brenda Jacqueline</li>
-      </ul>
+  <section class="film" id="pelicula" data-escena="titulo" aria-label="Un día en Acatlán: presentación del proyecto">
+    <div class="stage" aria-hidden="true">
+      <div class="world">
+        <img class="map" src="mapa_vectorizado.svg" alt="" width="1448" height="1086" decoding="async" fetchpriority="high">
+        <canvas class="fog"></canvas>
+        <svg class="actors" viewBox="0 0 1448 1086" width="1448" height="1086">
+          <g class="puddle"></g><g class="links"></g><g class="agents"></g><g class="beacons"></g>
+        </svg>
+      </div>
+      <canvas class="rain"></canvas>
+      <div class="grade"></div>
+      <div class="grain"></div>
+      <div class="bar top"><span>FES Acatlán · Cálculo III</span><span class="clock"><time>05:58</time></span></div>
+      <div class="bar bottom"><nav class="chapters" aria-label="Escenas"></nav><span class="keys">← → para avanzar · F pantalla completa</span></div>
+    </div>
+
+    <div class="beats">
+      <section class="beat opening is-active" data-escena="titulo" data-nombre="Título">
+        <div class="card">
+          <p class="kicker reveal-1">Universidad Nacional Autónoma de México · FES Acatlán</p>
+          <h1 class="reveal-2">Un día en <em>Acatlán</em></h1>
+          <p class="sub reveal-3">Cuatro preguntas sobre el campus, contadas desde el amanecer.</p>
+          <p class="loading reveal-4" aria-live="polite"><span class="loading-bar"><i></i></span><span class="loading-status">Preparando el campus…</span></p>
+        </div>
+      </section>
+
+      <section class="beat" data-escena="llegada" data-nombre="La llegada">
+        <div class="card">
+          <p class="kicker">06:31 · Prólogo</p>
+          <h2>Alguien llega</h2>
+          <p class="linea">Todavía no amanece. El campus está a oscuras y alguien camina hacia la parada.</p>
+          <p class="linea">Donde pisa, el mapa se enciende.</p>
+        </div>
+      </section>
+
+      <section class="beat finale" data-escena="todos" data-nombre="Llegan los demás">
+        <div class="card">
+          <p class="kicker">18:10 · Después de la lluvia</p>
+          <h2>Llegan los demás</h2>
+          <p class="linea">Quien llega ocupa un lugar. Quien ocupa un lugar come, bebe y tira algo. Y el campus, bajo la lluvia, lo recibe todo.</p>
+          <p class="pregunta">Cuatro preguntas, un mismo campus. Lo que pasa en una toca a las demás.</p>
+          <p class="hint">Toca el mapa y llegará alguien más.</p>
+        </div>
+      </section>
+
+      <section class="beat credits" data-escena="creditos" data-nombre="Créditos">
+        <div class="card">
+          <p class="kicker">Un proyecto de</p>
+          <ul class="team">
+            <li>Miranda Mateo Héctor Adolfo</li>
+            <li>López Blancas Tania</li>
+            <li>Marcelino Policarpo David</li>
+            <li>Martínez Arana Luis Daniel</li>
+            <li>Lara Ibarra Eduardo Federico</li>
+            <li>Carrillo Acevedo Michelle</li>
+            <li>Mendoza Guerrero Diego</li>
+            <li>Soria Zepeda Valeria Ivonne</li>
+            <li>Pineda González Brenda Jacqueline</li>
+          </ul>
+          <p class="kicker">Proyecto final de Cálculo III · <time datetime="2026-12-10T16:00:00-06:00">10 de diciembre de 2026</time></p>
+          <a class="to-map" href="#contenido">Explorar el mapa ↓</a>
+        </div>
+      </section>
+
+      <template id="escena-problema">
+        <section class="beat problem">
+          <div class="card">
+            <p class="kicker"></p>
+            <h2></h2>
+            <p class="linea"></p>
+            <p class="pregunta"></p>
+            <p class="formal">En Cálculo III: <span></span></p>
+            <a class="more">Mirar más de cerca →</a>
+          </div>
+        </section>
+      </template>
     </div>
   </section>
+  <noscript><p class="noscript">La presentación necesita JavaScript. El mapa y los problemas siguen disponibles abajo.</p></noscript>
 
   <div class="app-shell">
     <main id="contenido" class="map-stage" aria-label="Mapa de problemas de Cálculo 3" tabindex="-1"></main>
@@ -398,6 +603,8 @@
   </footer>
 
   <script src="entregas.js"></script>
+  <script src="escenas.js"></script>
+  <script src="pelicula.js"></script>
   <script>
     const SVG_FILE = "mapa_vectorizado.svg";
     const POINT_FILE = "puntos.json";
@@ -409,7 +616,6 @@
     ]);
     const coordsMode = new URLSearchParams(location.search).get("coords") === "1";
     if (coordsMode) {
-      document.querySelector("#portada").hidden = true;
       document.querySelector("#entrega").hidden = true;
     }
     const stage = document.querySelector("#contenido");
