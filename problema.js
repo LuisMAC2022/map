@@ -143,7 +143,14 @@ async function show() {
   if (!problemIds.includes(id)) { report.textContent = "Elige un problema desde el mapa."; return; }
   const title = document.querySelector("#title");
   title.textContent = labels[id];
-  if (id === "basura") document.title = labels[id] + " | Cálculo 3";
+  if (id === "basura") {
+    document.title = labels[id] + " | Cálculo 3";
+    const mapLink = node("a", "Ver mapa de cafeterías y contenedores");
+    mapLink.href = "mapa-pet.html";
+    const mapNav = node("p");
+    mapNav.append(mapLink);
+    title.after(mapNav);
+  }
   const [[, data]] = await loadDeliveries([id]);
   if (!data || typeof data !== "object") { report.textContent = pending; return; }
   report.replaceChildren();

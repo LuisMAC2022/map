@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "mapa": {
+    "archivo": "mapa_vectorizado.svg",
+    "ancho": 1448,
+    "alto": 1086,
+    "origen": "superior-izquierdo",
+    "unidades": "px"
+  },
+  "coordenadas_aproximadas": true,
+  "puntos": [
+    {
+      "nombre": "cafeteria m",
+      "x": 412,
+      "y": 362
+    },
+    {
+      "nombre": "cafeteria m",
+      "x": 736,
+      "y": 256
+    },
+    {
+      "nombre": "cafeteria m",
+      "x": 946,
+      "y": 440
+    },
+    {
+      "nombre": "cafeteria m",
+      "x": 651,
+      "y": 536
+    },
+    {
+      "nombre": "cafeteria m",
+      "x": 416,
+      "y": 533
+    },
+    {
+      "nombre": "cafeteria m",
+      "x": 675,
+      "y": 439
+    },
+    {
+      "nombre": "cafeteria m",
+      "x": 778,
+      "y": 520
+    },
+    {
+      "nombre": "cafeteria c",
+      "x": 506,
+      "y": 341
+    },
+    {
+      "nombre": "cafeteria c",
+      "x": 540,
+      "y": 466
+    },
+    {
+      "nombre": "cafeteria c",
+      "x": 834,
+      "y": 550
+    },
+    {
+      "nombre": "cafeteria c",
+      "x": 1021,
+      "y": 667
+    },
+    {
+      "nombre": "cafeteria g",
+      "x": 624,
+      "y": 594
+    }
+  ]
+}

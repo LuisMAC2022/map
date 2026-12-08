@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cafeterías y contenedores de PET de referencia en el plano de FES Acatlán.">
+  <link rel="icon" href="data:,">
+  <title>Cafeterías y contenedores de PET | Cálculo 3</title>
+  <style>
+    :root { color-scheme: light; --ink: #183229; --paper: #fbf9f4; --line: #d9d3c4; --cafe: #1f5b3a; --pet: #583e98; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f6f1e7; color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
+    main { max-width: 88rem; margin: auto; padding: clamp(1rem, 4vw, 3rem); }
+    a { color: var(--cafe); }
+    h1, h2 { font-family: Georgia, serif; line-height: 1.15; }
+    h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin: 1rem 0 .5rem; }
+    h2 { margin: 0; font-size: 1.35rem; }
+    p { margin: .5rem 0; }
+    :focus-visible { outline: 3px solid #a2650b; outline-offset: 3px; }
+    .filters { border: 0; margin: 1.25rem 0 .5rem; padding: 0; }
+    .filters legend { margin-bottom: .35rem; font-weight: 700; }
+    .choices { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .choices label { display: flex; min-height: 44px; align-items: center; gap: .35rem; padding: .4rem .65rem; border: 1px solid var(--line); border-radius: .6rem; background: var(--paper); cursor: pointer; }
+    .choices input { accent-color: var(--cafe); }
+    .choices label:has(:checked) { border-color: var(--cafe); }
+    .key { display: inline-block; width: .8rem; height: .8rem; background: var(--color); flex: none; }
+    .cafe { --color: var(--cafe); }
+    .pet { --color: var(--pet); }
+    .key.cafe { border-radius: 50%; }
+    .workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(17rem, 22rem); gap: 1rem; align-items: start; }
+    figure, .directory { margin: 0; border: 1px solid var(--line); border-radius: .9rem; overflow: hidden; background: var(--paper); }
+    .map-scroll { overflow: auto; }
+    .map-scroll.is-zoomed svg { min-width: 1100px; }
+    .zoom { margin: .25rem 0 .75rem; min-height: 44px; padding: .35rem .65rem; border: 1px solid var(--line); border-radius: .6rem; background: var(--paper); color: var(--ink); font: inherit; cursor: pointer; }
+    .zoom[aria-pressed="true"] { border-color: var(--cafe); }
+    svg { display: block; width: 100%; height: auto; background: white; }
+    svg .point { cursor: pointer; }
+    svg .pin { fill: var(--color); stroke: white; stroke-width: 2.5; }
+    svg .point.is-selected .pin { stroke: #f8ca6f; stroke-width: 5; }
+    svg text { font: bold 17px system-ui, sans-serif; fill: white; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+    figcaption, .directory { padding: 1rem; }
+    figcaption { border-top: 1px solid var(--line); }
+    .directory { max-height: 38rem; overflow: auto; }
+    .point-group { margin-block: .8rem 1.1rem; }
+    .point-group h3 { margin: 0 0 .35rem; font-size: .95rem; }
+    .point-group ul { list-style: none; padding: 0; margin: 0; }
+    .point-list { width: 100%; min-height: 44px; display: flex; align-items: center; gap: .5rem; border: 0; border-bottom: 1px solid var(--line); padding: .4rem .3rem; text-align: left; color: var(--ink); background: transparent; font: inherit; cursor: pointer; }
+    .point-list[aria-pressed="true"], .point-list:hover { background: #eeeade; }
+    .badge { min-width: 2.3rem; border-radius: .25rem; padding: .1rem; text-align: center; font-size: .78rem; background: var(--color); color: white; }
+    .point-coords { display: block; font-size: .8rem; }
+    .notes { color: #465c52; font-size: .9rem; max-width: 75ch; }
+    [hidden] { display: none !important; }
+    @media (max-width: 56rem) {
+      .workspace { grid-template-columns: 1fr; }
+      .directory { max-height: none; }
+    }
+  </style>
+  <script defer src="mapa-pet.js"></script>
+</head>
+<body>
+<main>
+  <a href="problema.html?id=basura">← Volver al problema de PET</a>
+  <h1>Cafeterías y contenedores de PET</h1>
+  <p class="notes">Las cafeterías se ubicaron aproximadamente a partir de la imagen. Los contenedores son referencias del proyecto archivado, no ubicaciones nuevas ni un inventario verificado.</p>
+
+  <fieldset id="filters" class="filters" disabled>
+    <legend>Mostrar en el plano</legend>
+    <div class="choices">
+      <label><input type="radio" name="capa" value="todos" checked> Todos</label>
+      <label><input type="radio" name="capa" value="cafe"><span class="key cafe" aria-hidden="true"></span> Cafeterías</label>
+      <label><input type="radio" name="capa" value="pet"><span class="key pet" aria-hidden="true"></span> Contenedores</label>
+    </div>
+  </fieldset>
+  <button id="zoom" class="zoom" type="button" aria-controls="map-scroll" aria-pressed="false">Ampliar plano</button>
+  <p id="status" role="status">Cargando ubicaciones…</p>
+  <div class="workspace">
+    <figure>
+      <div id="map-scroll" class="map-scroll" role="group" aria-label="Plano desplazable" tabindex="0">
+        <svg id="plano" viewBox="0 0 1448 1086" role="img" aria-labelledby="map-title">
+          <title id="map-title">Plano de FES Acatlán con círculos para cafeterías y cuadros para contenedores. Usa la lista para consultar cada ubicación.</title>
+          <image href="mapa_vectorizado.svg" width="1448" height="1086"></image>
+          <g id="pins" aria-hidden="true"></g>
+        </svg>
+      </div>
+      <figcaption class="notes">Las coordenadas X/Y son del plano, medidas desde la esquina superior izquierda. No son coordenadas GPS.</figcaption>
+    </figure>
+    <section class="directory" aria-labelledby="list-title">
+      <h2 id="list-title">Ubicaciones y coordenadas</h2>
+      <div id="points"></div>
+      <noscript><p>Activa JavaScript para ver las ubicaciones sobre el plano.</p></noscript>
+    </section>
+  </div>
+</main>
+</body>
+</html>
