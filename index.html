@@ -1,54 +1,119 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mapa interactivo FES Acatlán - MVP</title>
+  <meta name="description" content="Mapa de los problemas del proyecto final de Cálculo 3 en FES Acatlán.">
+  <title>Mapa de problemas | Cálculo 3</title>
+  <link rel="icon" href="data:,">
   <style>
     :root {
-      --panel: #ffffff;
-      --ink: #1f2937;
-      --muted: #6b7280;
-      --line: #d1d5db;
-      --surface: #f3f4f6;
-      --accent: #111827;
-      --marker-pet: #3f8f00;
-      --marker-bathroom: #2563eb;
-      --marker-active: #fbbf24;
+      --paper: #f6f1e7;
+      --panel: #fffdf8;
+      --ink: #183229;
+      --muted: #647169;
+      --line: #d9d3c4;
+      --forest: #1f5b3a;
+      --forest-dark: #123d28;
+      --directo: #583e98;
+      --agua: #11638c;
+      --propuesto: #176342;
+      --estacionamiento: #384450;
+      --ochre: #c89445;
+      --clay: #a85c3b;
+      --sky: #dbe9df;
+      --shadow: 0 20px 50px rgba(28, 53, 41, .12);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
+
+    html { color-scheme: light; }
 
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: var(--ink);
-      background: var(--surface);
+      background: var(--paper);
+    }
+
+    button, input { font: inherit; }
+
+    button, a { -webkit-tap-highlight-color: transparent; }
+
+    :focus-visible {
+      outline: 3px solid var(--ochre);
+      outline-offset: 2px;
     }
 
     .skip-link {
-      position: absolute;
+      position: fixed;
       top: .75rem;
       left: .75rem;
-      z-index: 10;
-      transform: translateY(-150%);
-      border-radius: .5rem;
-      padding: .65rem .85rem;
-      background: var(--accent);
+      z-index: 20;
+      transform: translateY(-160%);
+      border-radius: .65rem;
+      padding: .7rem .9rem;
       color: white;
+      background: var(--forest-dark);
       text-decoration: none;
     }
 
-    .skip-link:focus {
-      transform: translateY(0);
+    .skip-link:focus { transform: translateY(0); }
+
+    .cover {
+      padding: clamp(1.6rem, 5vw, 4rem) clamp(1rem, 5vw, 4rem);
+      background: var(--panel);
+      border-bottom: 1px solid var(--line);
     }
+
+    .cover-inner { max-width: 67rem; margin-inline: auto; }
+    .cover h1 {
+      font: bold clamp(2.25rem, 6vw, 4.5rem)/1.05 Georgia, serif;
+      letter-spacing: -.035em;
+      margin: .4rem 0 .75rem;
+    }
+
+    .cover .intro { max-width: 56ch; color: var(--muted); line-height: 1.5; }
+    .cover h2 { margin: 1.25rem 0 .55rem; font-size: .9rem; }
+    .team {
+      columns: 2 14rem;
+      column-gap: 2rem;
+      max-width: 42rem;
+      margin: 0;
+      padding-left: 1.2rem;
+      line-height: 1.55;
+    }
+
+    .team li { break-inside: avoid; }
+    .cover time { color: var(--muted); font-size: .85rem; }
+
+    .site-footer {
+      padding: 1rem clamp(1rem, 5vw, 4rem);
+      background: var(--panel);
+      border-top: 1px solid var(--line);
+    }
+
+    .site-footer details {
+      width: 100%;
+      max-width: 67rem;
+      margin-inline: auto;
+    }
+
+    .site-footer summary {
+      display: list-item;
+      cursor: pointer;
+      padding-block: .8rem;
+      color: var(--forest);
+      font-size: .9rem;
+    }
+
+    .site-footer p { max-width: 62ch; }
+    .site-footer p + p { margin-top: .55rem; }
 
     .app-shell {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 340px;
+      grid-template-columns: minmax(0, 1fr) 390px;
       min-height: 100vh;
     }
 
@@ -57,238 +122,302 @@
       display: grid;
       place-items: center;
       overflow: auto;
-      padding: 1rem;
-      background:
-        linear-gradient(45deg, #e5e7eb 25%, transparent 25%),
-        linear-gradient(-45deg, #e5e7eb 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #e5e7eb 75%),
-        linear-gradient(-45deg, transparent 75%, #e5e7eb 75%);
-      background-size: 24px 24px;
-      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+      padding: 1.25rem;
+      background: #e3e3e3;
     }
 
     .map-stage svg {
       width: min(100%, 1180px);
       height: auto;
-      max-height: calc(100vh - 2rem);
-      background: white;
-      border: 1px solid var(--line);
-      box-shadow: 0 10px 28px rgba(0,0,0,.12);
+      aspect-ratio: 1448 / 1086;
+      background: #e3e3e3;
+      border: 1px solid rgba(24,50,41,.2);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
       touch-action: manipulation;
     }
 
     .control-panel {
       display: flex;
       flex-direction: column;
-      gap: .75rem;
-      padding: 1rem;
+      gap: 1rem;
+      max-height: 100vh;
+      overflow: auto;
+      padding: 1.15rem;
       background: var(--panel);
       border-left: 1px solid var(--line);
-      overflow: auto;
-      max-height: 100vh;
     }
 
-    h1 {
-      margin: 0;
-      font-size: 1.1rem;
-      line-height: 1.2;
+    .eyebrow {
+      margin: 0 0 .45rem;
+      color: var(--clay);
+      font-size: .7rem;
+      font-weight: 850;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, p { margin-top: 0; }
+
+    .map-title {
+      margin-bottom: .45rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.65rem, 4vw, 2.25rem);
+      line-height: .98;
+      letter-spacing: -.025em;
+    }
+
+    h2 {
+      margin-bottom: .55rem;
+      font-size: .86rem;
+      letter-spacing: .02em;
     }
 
     p {
-      margin: 0;
+      margin-bottom: 0;
       color: var(--muted);
-      line-height: 1.4;
+      font-size: .86rem;
+      line-height: 1.48;
+    }
+
+    .notice {
+      border-left: 4px solid var(--ochre);
+      border-radius: 0 .7rem .7rem 0;
+      padding: .7rem .8rem;
+      color: #684819;
+      background: #fbf1dc;
+      font-size: .76rem;
+      line-height: 1.42;
     }
 
     label {
       display: grid;
-      gap: .35rem;
-      font-size: .9rem;
-      font-weight: 650;
+      gap: .4rem;
+      color: var(--ink);
+      font-size: .82rem;
+      font-weight: 750;
     }
 
-    input, select, button {
-      font: inherit;
+    input, button, .link-button {
       border: 1px solid var(--line);
-      border-radius: .6rem;
-      padding: .65rem .75rem;
+      border-radius: .7rem;
+      padding: .7rem .78rem;
+      color: var(--ink);
       background: white;
     }
 
-    button {
-      cursor: pointer;
-    }
+    input { width: 100%; }
 
-    button[data-active="true"] {
-      background: var(--accent);
+    button, .link-button { cursor: pointer; }
+
+    .link-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
       color: white;
-      border-color: var(--accent);
+      background: var(--forest);
+      border-color: var(--forest);
+      font-size: .78rem;
+      font-weight: 800;
+      text-decoration: none;
     }
 
     .filter-list {
       display: flex;
       flex-wrap: wrap;
-      gap: .5rem;
+      gap: .42rem;
     }
 
-    .result-list {
-      display: grid;
-      gap: .5rem;
+    .filter-list button {
+      padding: .48rem .62rem;
+      font-size: .72rem;
+      font-weight: 700;
     }
 
-    .result-card {
-      display: grid;
-      gap: .2rem;
-      border: 1px solid var(--line);
-      border-radius: .75rem;
-      padding: .75rem;
-      background: #fff;
-      cursor: pointer;
-    }
+    .filter-list button:hover { border-color: var(--forest); }
 
-    .result-card:hover,
-    .result-card:focus-visible,
-    .result-card[data-active="true"] {
-      outline: 2px solid #111827;
-      outline-offset: 1px;
-    }
-
-    h2 {
-      margin: 0;
-      font-size: 1rem;
-      line-height: 1.25;
-    }
-
-    .result-card {
-      text-align: left;
-    }
-
-    .result-card strong {
-      font-size: .95rem;
-    }
-
-    .result-card span {
-      color: var(--muted);
-      font-size: .85rem;
+    button[data-active="true"] {
+      border-color: var(--forest);
+      color: white;
+      background: var(--forest);
     }
 
     .info-card {
       display: grid;
-      gap: .35rem;
+      gap: .45rem;
+      min-height: 8rem;
       border: 1px solid var(--line);
-      border-radius: .75rem;
-      padding: .8rem;
-      background: #f9fafb;
-      min-height: 6rem;
+      border-radius: .85rem;
+      padding: .85rem;
+      background: #f9f7f0;
     }
 
-    .marker {
-      cursor: pointer;
+    .info-card h2 { margin: 0; font-size: 1rem; }
+    .info-card p { font-size: .78rem; }
+    .info-card b { color: var(--ink); }
+
+    .result-list { display: grid; gap: .5rem; }
+
+    .result-card {
+      display: grid;
+      gap: .22rem;
+      width: 100%;
+      text-align: left;
+      background: white;
     }
+
+    .result-card:hover,
+    .result-card[data-active="true"] { border-color: var(--forest); }
+
+    .result-card[data-active="true"] {
+      box-shadow: inset 4px 0 0 var(--forest);
+      color: var(--ink);
+      background: #f3f8f3;
+    }
+
+    .result-card strong { font-size: .82rem; }
+    .result-card span { color: var(--muted); font-size: .71rem; line-height: 1.35; }
+
+    .marker { cursor: pointer; }
 
     .marker circle {
-      fill: var(--marker-pet);
       stroke: white;
-      stroke-width: 4;
+      stroke-width: 2;
       vector-effect: non-scaling-stroke;
+      filter: drop-shadow(0 3px 3px rgba(18,61,40,.3));
     }
 
+    .marker circle { fill: var(--pin); }
     .marker text {
-      font: 800 16px system-ui, sans-serif;
       fill: white;
+      font: 800 27px system-ui, sans-serif;
       text-anchor: middle;
       dominant-baseline: central;
       pointer-events: none;
     }
 
-    .marker--bathroom circle {
-      fill: var(--marker-bathroom);
-    }
 
-    .marker:focus-visible circle {
-      stroke: var(--accent);
-      stroke-width: 7;
-    }
-
+    .marker:focus-visible circle,
     .marker[data-active="true"] circle {
-      stroke: var(--marker-active);
-      stroke-width: 7;
+      stroke: #ffd77a;
+      stroke-width: 4;
     }
 
-    .marker image {
-      pointer-events: none;
+
+
+    .empty-state {
+      border: 1px dashed var(--line);
+      border-radius: .8rem;
+      padding: 1rem;
+      color: var(--muted);
+      font-size: .78rem;
+      text-align: center;
     }
 
-    .marker[data-hidden="true"] {
-      display: none;
+    @media (max-width: 920px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .map-stage { min-height: 0; }
+      .control-panel { max-height: none; border-top: 1px solid var(--line); border-left: 0; }
     }
 
-    @media (max-width: 840px) {
-      .app-shell {
-        grid-template-columns: 1fr;
-        grid-template-rows: 58vh auto;
-      }
+    @media (max-width: 520px) {
+      .map-stage { padding: .65rem; }
+      .control-panel { padding: .9rem; }
+    }
 
-      .map-stage {
-        padding: .5rem;
-      }
-
-      .map-stage svg {
-        width: 100%;
-        max-height: 56vh;
-      }
-
-      .control-panel {
-        max-height: none;
-        border-left: 0;
-        border-top: 1px solid var(--line);
-      }
+    .swatch { display: inline-block; width: .72em; height: .72em; border-radius: 50%; background: var(--pin); margin-right: .4em; border: 1px solid currentColor; }
+    .controls { display: grid; gap: .6rem; }
+    .controls[hidden] { display: none; }
+    select, textarea { width: 100%; font: inherit; padding: .5rem; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
     }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al mapa</a>
 
+  <section class="cover" id="portada" aria-labelledby="cover-title">
+    <div class="cover-inner">
+      <p class="eyebrow">Universidad Nacional Autónoma de México · FES Acatlán</p>
+      <h1 id="cover-title">Proyecto final de Cálculo III</h1>
+      <p class="intro">Cuatro aplicaciones de Cálculo III para estudiar problemas del campus con modelos simplificados en Python y Google Colab.</p>
+      <time datetime="2026-12-10T16:00:00-06:00">Entrega: 10 de diciembre de 2026 · 16:00 h</time>
+      <h2>Integrantes</h2>
+      <ul class="team">
+        <li>Miranda Mateo Héctor Adolfo</li>
+        <li>López Blancas Tania</li>
+        <li>Marcelino Policarpo David</li>
+        <li>Martínez Arana Luis Daniel</li>
+        <li>Lara Ibarra Eduardo Federico</li>
+        <li>Carrillo Acevedo Michelle</li>
+        <li>Mendoza Guerrero Diego</li>
+        <li>Soria Zepeda Valeria Ivonne</li>
+        <li>Pineda González Brenda Jacqueline</li>
+      </ul>
+    </div>
+  </section>
+
   <div class="app-shell">
-    <main id="contenido" class="map-stage" aria-label="Mapa interactivo" tabindex="-1"></main>
+    <main id="contenido" class="map-stage" aria-label="Mapa de problemas de Cálculo 3" tabindex="-1"></main>
 
     <aside class="control-panel" aria-labelledby="map-title">
       <header>
-        <h1 id="map-title">Mapa interactivo FES Acatlán</h1>
-        <p>Consulta contenedores de PET y baños: filtra, busca y selecciona un punto para ver su ficha.</p>
+        <p class="eyebrow">FES Acatlán · Cálculo 3</p>
+        <h2 class="map-title" id="map-title">Mapa de problemas</h2>
       </header>
-
-      <label for="search">
-        Buscar punto
-      </label>
-      <input id="search" type="search" placeholder="Ej. baño, PET, baño 1" autocomplete="off">
-
       <section aria-labelledby="filters-title">
-        <h2 id="filters-title">Categorías</h2>
+        <h2 id="filters-title">Filtrar por categoría</h2>
         <div class="filter-list" id="filters"></div>
       </section>
-
+      <section class="controls" id="coords" hidden>
+        <h2>Capturar coordenadas</h2>
+        <label>Punto que quieres ubicar<select id="target"></select></label>
+        <p>Elige el punto y pulsa su ubicación en el mapa.</p>
+        <label>Coordenadas SVG<textarea id="position" readonly rows="4"></textarea></label>
+        <button id="copy" disabled>Copiar objeto JSON</button><span id="copy-status" role="status"></span>
+      </section>
       <section class="info-card" id="info" aria-live="polite">
         <h2>Selecciona un punto</h2>
-        <p>Haz clic en un marcador del mapa o en un resultado de la lista.</p>
+        <p>Pulsa un marcador o elige un punto de la lista para abrir los resultados.</p>
       </section>
-
       <section aria-labelledby="results-title">
-        <h2 id="results-title">Resultados</h2>
+        <h2 id="results-title">Puntos visibles <span id="result-count" aria-live="polite"></span></h2>
         <div class="result-list" id="results"></div>
       </section>
     </aside>
   </div>
 
+  <footer class="site-footer" id="entrega">
+    <details>
+      <summary>Criterios de la entrega</summary>
+      <p>Los procedimientos de Cálculo III se programarán en Python sin delegar las derivadas, integrales u optimización a bibliotecas. Se podrán usar funciones auxiliares para operaciones, datos, gráficas y sistemas de ecuaciones.</p>
+      <p>La entrega prevista incluye cuatro programas en Colab y un informe en LaTeX (fuente y PDF) que justifique los métodos y distinga las mediciones de los supuestos.</p>
+    </details>
+  </footer>
+
+  <script src="entregas.js"></script>
   <script>
     const SVG_FILE = "mapa_vectorizado.svg";
-    const POINT_FILES = ["puntos.json", "bano.json"];
-
+    const POINT_FILE = "puntos.json";
+    const categories = new Map([
+      ["Parada FES Directo", ["fes_directo", "directo", "F"]],
+      ["Agua estancada", ["agua", "agua", "≈"]],
+      ["Contenedores de PET", ["basura", "propuesto", "P"]],
+      ["Estacionamiento", ["estacionamiento", "estacionamiento", "E"]]
+    ]);
+    const coordsMode = new URLSearchParams(location.search).get("coords") === "1";
+    if (coordsMode) {
+      document.querySelector("#portada").hidden = true;
+      document.querySelector("#entrega").hidden = true;
+    }
     const stage = document.querySelector("#contenido");
-    const search = document.querySelector("#search");
+    const initialInfo = document.querySelector("#info").innerHTML;
     const filters = document.querySelector("#filters");
     const results = document.querySelector("#results");
     const info = document.querySelector("#info");
+    const resultCount = document.querySelector("#result-count");
 
     let svg;
     let markerLayer;
@@ -297,42 +426,51 @@
     let activePointId = null;
 
     start().catch(error => {
-      stage.textContent = "No se pudo cargar el mapa. Sirve esta carpeta con un servidor local, por ejemplo: python3 -m http.server";
+      stage.innerHTML = '<div class="empty-state">No se pudo cargar el mapa. Sirve esta carpeta con un servidor local, por ejemplo <code>python3 -m http.server</code>.</div>';
       console.error(error);
     });
 
+    window.addEventListener("resize", () => requestAnimationFrame(() => markerLayer && renderMarkers()));
+
     async function start() {
-      const [svgText, ...loadedPointGroups] = await Promise.all([
+      const [svgText, rawPoints, deliveries] = await Promise.all([
         fetch(SVG_FILE).then(readTextResponse),
-        ...POINT_FILES.map(file => fetch(file).then(readJSONResponse))
+        fetch(POINT_FILE).then(readJSONResponse),
+        loadDeliveries().catch(error => { console.warn("Entregas no disponibles:", error); return []; })
       ]);
 
-      points = normalizePoints(loadedPointGroups.flat());
+      const byId = new Map();
+      function add(point, owner) {
+        const category = categories.get(point?.categoria);
+        if (!category || !point.id || (owner && category[0] !== owner)) return;
+        if (!Number.isFinite(point.x) || !Number.isFinite(point.y)) return;
+        byId.set(String(point.id), { ...point, id: String(point.id), problema: category[0] });
+      }
+      rawPoints.forEach(point => add(point));
+      for (const [id, delivery] of deliveries) {
+        if (Array.isArray(delivery?.puntos_mapa)) delivery.puntos_mapa.forEach(point => add(point, id));
+      }
+      points = [...byId.values()];
+      const documentSVG = new DOMParser().parseFromString(svgText, "image/svg+xml");
+      svg = documentSVG.documentElement;
 
-      const doc = new DOMParser().parseFromString(svgText, "image/svg+xml");
-      svg = doc.documentElement;
-
+      if (svg.nodeName.toLowerCase() === "parsererror") throw new Error("El SVG del mapa no es válido.");
       ensureViewBox(svg);
-      svg.setAttribute("role", "img");
-      svg.setAttribute("aria-label", "Mapa simplificado de FES Acatlán");
+      useGrayBackground(svg);
+      svg.setAttribute("role", "group");
+      svg.setAttribute("aria-label", "Mapa de problemas de FES Acatlán");
       svg.removeAttribute("width");
       svg.removeAttribute("height");
 
       markerLayer = document.createElementNS("http://www.w3.org/2000/svg", "g");
       markerLayer.setAttribute("id", "poi-markers");
-      markerLayer.setAttribute("aria-label", "Puntos de interés del mapa");
+      markerLayer.setAttribute("aria-label", "Problemas de Cálculo 3");
       svg.appendChild(markerLayer);
-
       stage.replaceChildren(svg);
 
       renderFilters();
-      renderMarkers();
-      renderResults();
-
-      search.addEventListener("input", () => {
-        renderMarkers();
-        renderResults();
-      });
+      renderAll();
+      if (coordsMode) setupCoordinates();
     }
 
     function readTextResponse(response) {
@@ -345,72 +483,87 @@
       return response.json();
     }
 
-    function normalizePoints(rawPoints) {
-      return rawPoints.map((point, index) => ({
-        id: String(point.id || `punto-${index + 1}`),
-        nombre: String(point.nombre || point.name || `Punto ${index + 1}`),
-        categoria: String(point.categoria || point.type || "sin_clasificar"),
-        x: Number(point.x),
-        y: Number(point.y),
-        descripcion: String(point.descripcion || point.description || ""),
-        edificio: point.edificio || point.building || "",
-        piso: point.piso || point.floor || "",
-        tags: Array.isArray(point.tags) ? point.tags.map(String) : []
-      })).filter(point => Number.isFinite(point.x) && Number.isFinite(point.y));
-    }
-
     function ensureViewBox(svgElement) {
       if (svgElement.hasAttribute("viewBox")) return;
-
       const width = parseFloat(svgElement.getAttribute("width"));
       const height = parseFloat(svgElement.getAttribute("height"));
-
       if (Number.isFinite(width) && Number.isFinite(height)) {
         svgElement.setAttribute("viewBox", `0 0 ${width} ${height}`);
       }
     }
 
-    function renderFilters() {
-      const categories = ["todas", ...new Set(points.map(point => point.categoria))];
+    function useGrayBackground(svgElement) {
+      svgElement.querySelectorAll("[fill]").forEach(element => {
+        if (isNearWhite(element.getAttribute("fill"))) element.setAttribute("fill-opacity", "0");
+      });
+    }
 
-      filters.replaceChildren(...categories.map(category => {
+    function isNearWhite(color) {
+      const match = String(color).trim().match(/^#([0-9a-f]{6})$/i);
+      if (!match) return false;
+      const channels = match[1].match(/.{2}/g).map(value => parseInt(value, 16));
+      return channels.every(channel => channel >= 248);
+    }
+
+    function renderFilters() {
+      const options = ["todas", ...categories.keys()];
+      filters.replaceChildren(...options.map(category => {
         const button = document.createElement("button");
         button.type = "button";
-        button.textContent = category.replaceAll("_", " ");
+        button.textContent = category === "todas" ? "Todas" : category;
+        if (categories.has(category)) {
+          const dot = document.createElement("i");
+          dot.className = "swatch";
+          dot.style.setProperty("--pin", `var(--${categories.get(category)[1]})`);
+          button.prepend(dot);
+        }
         button.dataset.active = String(category === activeCategory);
-
+        button.setAttribute("aria-pressed", String(category === activeCategory));
         button.addEventListener("click", () => {
           activeCategory = category;
-          [...filters.children].forEach(child => child.dataset.active = "false");
-          button.dataset.active = "true";
-          renderMarkers();
-          renderResults();
+          [...filters.children].forEach(child => {
+            const selected = child === button;
+            child.dataset.active = String(selected);
+            child.setAttribute("aria-pressed", String(selected));
+          });
+          if (!points.some(p => p.id === activePointId && matches(p))) {
+            activePointId = null;
+            info.innerHTML = initialInfo;
+          }
+          renderAll();
         });
-
         return button;
       }));
     }
 
+    function renderAll() {
+      if (!markerLayer) return;
+      renderMarkers();
+      renderResults();
+    }
+
     function renderMarkers() {
+      const mobile = matchMedia("(max-width: 520px)").matches;
+      // La escala del SVG mide cuántos píxeles de pantalla ocupa cada unidad del mapa.
+      const scale = svg.getScreenCTM()?.a || 1;
+      const r = mobile ? 22 / scale : 25;
       markerLayer.replaceChildren();
-
-      for (const point of points) {
-        if (!matches(point)) continue;
-
+      points.filter(matches).forEach(point => {
         const marker = document.createElementNS("http://www.w3.org/2000/svg", "g");
-        marker.classList.add("marker", getMarkerClass(point));
+        marker.classList.add("marker");
+        marker.style.setProperty("--pin", `var(--${categories.get(point.categoria)[1]})`);
         marker.dataset.id = point.id;
         marker.dataset.active = String(point.id === activePointId);
         marker.setAttribute("transform", `translate(${point.x} ${point.y})`);
         marker.setAttribute("tabindex", "0");
         marker.setAttribute("role", "button");
-        marker.setAttribute("aria-label", `${point.nombre}, ${point.categoria.replaceAll("_", " ")}`);
+        marker.setAttribute("aria-label", `${point.nombre}, ${point.categoria}${point.demo ? ", Ubicación por confirmar" : ""}`);
 
         const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-        circle.setAttribute("r", "22");
-
-        marker.append(circle, createMarkerIcon(point));
-
+        circle.setAttribute("r", r);
+        const text = markerIcon(point);
+        if (mobile) text.style.fontSize = (r * 1.05) + "px";
+        marker.append(circle, text);
         marker.addEventListener("click", () => selectPoint(point.id));
         marker.addEventListener("keydown", event => {
           if (event.key === "Enter" || event.key === " ") {
@@ -418,13 +571,17 @@
             selectPoint(point.id);
           }
         });
-
         markerLayer.appendChild(marker);
-      }
+      });
     }
 
     function renderResults() {
       const visible = points.filter(matches);
+      resultCount.textContent = `(${visible.length})`;
+      if (!visible.length) {
+        results.innerHTML = '<div class="empty-state">No hay puntos en esta categoría.</div>';
+        return;
+      }
 
       results.replaceChildren(...visible.map(point => {
         const card = document.createElement("button");
@@ -433,7 +590,8 @@
         card.dataset.active = String(point.id === activePointId);
         card.innerHTML = `
           <strong>${escapeHTML(point.nombre)}</strong>
-          <span>${escapeHTML(point.categoria.replaceAll("_", " "))} · x:${point.x}, y:${point.y}</span>
+          <span>${escapeHTML(point.id)} · ${escapeHTML(point.categoria)}</span>
+          ${point.demo ? "<span>Ubicación por confirmar</span>" : ""}
         `;
         card.addEventListener("click", () => selectPoint(point.id));
         return card;
@@ -447,81 +605,62 @@
 
       info.innerHTML = `
         <h2>${escapeHTML(point.nombre)}</h2>
-        <p><b>Categoría:</b> ${escapeHTML(point.categoria.replaceAll("_", " "))}</p>
-        ${point.edificio ? `<p><b>Edificio:</b> ${escapeHTML(point.edificio)}</p>` : ""}
-        ${point.piso ? `<p><b>Piso/zona:</b> ${escapeHTML(point.piso)}</p>` : ""}
-        ${point.descripcion ? `<p>${escapeHTML(point.descripcion)}</p>` : "<p>Falta descripción humana del punto.</p>"}
-        <p><b>Coordenadas SVG:</b> ${point.x}, ${point.y}</p>
-      `;
-
-      renderMarkers();
-      renderResults();
-
-      const marker = markerLayer.querySelector(`[data-id="${CSS.escape(id)}"]`);
-      marker?.scrollIntoView({ block: "center", inline: "center", behavior: "smooth" });
+        <p>${escapeHTML(point.id)} · ${escapeHTML(point.categoria)}</p>
+        ${point.demo ? '<p class="notice">Ubicación por confirmar</p>' : ''}
+        <a class="link-button" href="problema.html?id=${point.problema}">Ver resultados del problema</a>`;
+      if (coordsMode) document.querySelector("#target").value = id;
+      renderAll();
+      if (!coordsMode) info.querySelector("a").focus();
     }
 
-    function getMarkerClass(point) {
-      return isBathroom(point) ? "marker--bathroom" : "marker--pet";
-    }
-
-    function createMarkerIcon(point) {
-      if (!isBathroom(point)) {
-        const icon = document.createElementNS("http://www.w3.org/2000/svg", "image");
-        icon.setAttribute("href", "pet_icon.svg");
-        icon.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", "pet_icon.svg");
-        icon.setAttribute("x", "-12");
-        icon.setAttribute("y", "-12");
-        icon.setAttribute("width", "24");
-        icon.setAttribute("height", "24");
-        return icon;
-      }
-
-      const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
-      label.textContent = "WC";
-      return label;
-    }
-
-    function isBathroom(point) {
-      return point.categoria.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes("bano");
+    function markerIcon(point) {
+      const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      text.textContent = categories.get(point.categoria)[2];
+      return text;
     }
 
     function matches(point) {
-      const q = normalizeSearchText(search.value.trim());
-
-      const byCategory = activeCategory === "todas" || point.categoria === activeCategory;
-      if (!byCategory) return false;
-
-      if (!q) return true;
-
-      const haystack = [
-        point.id,
-        point.nombre,
-        point.categoria,
-        point.descripcion,
-        point.edificio,
-        point.piso,
-        ...point.tags
-      ].join(" ");
-
-      return normalizeSearchText(haystack).includes(q);
+      return activeCategory === "todas" || activeCategory === point.categoria;
     }
 
-    function normalizeSearchText(value) {
-      return String(value)
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "");
+    function setupCoordinates() {
+      const target = document.querySelector("#target");
+      const output = document.querySelector("#position");
+      const copy = document.querySelector("#copy");
+      const status = document.querySelector("#copy-status");
+      document.querySelector("#coords").hidden = false;
+      for (const point of points) target.add(new Option(point.nombre + " · " + point.id, point.id));
+      target.onchange = () => { output.value = ""; copy.disabled = true; status.textContent = ""; };
+      svg.addEventListener("click", event => {
+        const marker = event.target.closest(".marker");
+        const id = marker?.dataset.id || target.value;
+        const point = points.find(p => p.id === id);
+        if (!point) return;
+        target.value = id;
+        // Un marcador representa su centro, incluso al tocar el borde desde un móvil.
+        const screen = marker ? new DOMPoint(0, 0).matrixTransform(marker.getScreenCTM())
+          : new DOMPoint(event.clientX, event.clientY);
+        const local = screen.matrixTransform(svg.getScreenCTM().inverse());
+        output.value = JSON.stringify({ ...point, x: +local.x.toFixed(2), y: +local.y.toFixed(2) }, null, 2);
+        output.scrollTop = 0;
+        copy.disabled = false;
+        status.textContent = "x = " + local.x.toFixed(2) + ", y = " + local.y.toFixed(2);
+      }, true);
+      copy.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(output.value);
+          status.textContent = "Objeto JSON copiado.";
+        } catch {
+          output.select();
+          status.textContent = "Seleccionado. Usa la opción Copiar de tu dispositivo.";
+        }
+      };
     }
 
     function escapeHTML(value) {
-      return String(value).replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-      }[char]));
+      return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[character]));
     }
   </script>
 </body>

@@ -1,0 +1,12 @@
+{
+  "problema": {
+    "id": "fes_directo",
+    "titulo": "Curva de llegadas a la parada del FES Directo",
+    "pregunta": "¿Cómo se distribuyen a lo largo del día las llegadas de estudiantes a la parada del FES Directo y en qué horarios se concentra la demanda?"
+  },
+  "modelo": "No hay datos del servicio, así que la curva se construirá desde cero con supuestos explícitos sobre los horarios de clase. Se propondrá una función de tasa de llegadas $\\lambda(t)$. Su integral en un intervalo dará el número esperado de llegadas, y con la derivada se localizarán los horarios pico. El programa en Python calculará las integrales y los puntos críticos sin delegarlos a bibliotecas.",
+  "plan": {
+    "alcance": "Una sola parada y un día típico de clases. Sin mediciones de aforo, los resultados dependen de los supuestos y no predicen la demanda real.",
+    "entrega": "Una calculadora en Python que integre la curva por intervalos y ubique los picos, con los supuestos separados de las mediciones."
+  }
+}
