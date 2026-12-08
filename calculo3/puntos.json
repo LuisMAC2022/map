@@ -1,0 +1,47 @@
+[
+  {
+    "id": "F-01",
+    "nombre": "Parada FES Directo",
+    "categoria": "Parada FES Directo",
+    "x": 249.99,
+    "y": 358.84,
+    "problema": "fes_directo",
+    "demo": true
+  },
+  {
+    "id": "AG-01",
+    "nombre": "Agua estancada",
+    "categoria": "Agua estancada",
+    "x": 480.95,
+    "y": 347.84,
+    "problema": "agua",
+    "demo": true
+  },
+  {
+    "id": "BA-01",
+    "nombre": "Bote actual",
+    "categoria": "Bote actual",
+    "x": 766.89,
+    "y": 257.66,
+    "problema": "basura",
+    "demo": true
+  },
+  {
+    "id": "BP-01",
+    "nombre": "Bote propuesto",
+    "categoria": "Bote propuesto",
+    "x": 386.37,
+    "y": 526,
+    "problema": "basura",
+    "demo": true
+  },
+  {
+    "id": "E-01",
+    "nombre": "Estacionamiento",
+    "categoria": "Estacionamiento",
+    "x": 657.37,
+    "y": 436.94,
+    "problema": "estacionamiento",
+    "demo": true
+  }
+]

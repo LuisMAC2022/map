@@ -1,0 +1,23 @@
+{
+  "problema": {
+    "id": "agua",
+    "titulo": "Agua estancada · EJEMPLO — no es un resultado real",
+    "autores": [],
+    "pregunta": "EJEMPLO — no es un resultado real. ¿Cuál es la integral de una función constante sobre un cuadrado unitario?"
+  },
+  "modelo": "EJEMPLO — no es un resultado real\n\n**Dominio de prueba.** Sea $D=[0,1]\\times[0,1]$.\n\n- Se usa la función constante $f(x,y)=1$.\n- Las coordenadas son adimensionales.\n\n$$\n\\iint_D 1\\,dA=\\int_0^1\\int_0^1 1\\,dy\\,dx=1.\n$$",
+  "datos": [],
+  "resultados": [
+    {
+      "nombre": "Integral de prueba · EJEMPLO — no es un resultado real",
+      "valor": 1,
+      "unidad": "(adimensional)",
+      "descripcion": "EJEMPLO — no es un resultado real. Valor analítico del ejercicio."
+    }
+  ],
+  "figuras": {},
+  "conclusion": "EJEMPLO — no es un resultado real. La integral vale uno en el dominio de prueba. No se usaron mediciones del campus.",
+  "referencias": {},
+  "uso_ia": [],
+  "exportado": "2026-12-08"
+}
