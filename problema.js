@@ -1,7 +1,7 @@
 const id = new URLSearchParams(location.search).get("id");
 const report = document.querySelector("#report");
 const pending = "Aquí irán los resultados y el link a Colab.";
-const labels = { agua: "Agua estancada", basura: "Botes de basura", estacionamiento: "Estacionamiento", fes_directo: "Parada FES Directo" };
+const labels = { agua: "Agua estancada", basura: "Contenedores de PET", estacionamiento: "Estacionamiento", fes_directo: "Parada FES Directo" };
 
 function node(tag, value) {
   const el = document.createElement(tag);
@@ -143,6 +143,7 @@ async function show() {
   if (!problemIds.includes(id)) { report.textContent = "Elige un problema desde el mapa."; return; }
   const title = document.querySelector("#title");
   title.textContent = labels[id];
+  if (id === "basura") document.title = labels[id] + " | Cálculo 3";
   const [[, data]] = await loadDeliveries([id]);
   if (!data || typeof data !== "object") { report.textContent = pending; return; }
   report.replaceChildren();
