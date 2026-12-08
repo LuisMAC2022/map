@@ -80,16 +80,36 @@
       columns: 2 14rem;
       column-gap: 2rem;
       max-width: 42rem;
-      margin: 0 0 1.15rem;
+      margin: 0;
       padding-left: 1.2rem;
       line-height: 1.55;
     }
 
     .team li { break-inside: avoid; }
-    .cover .link-button { width: auto; min-height: 44px; }
     .cover time { color: var(--muted); font-size: .85rem; }
-    .cover details { max-width: 62ch; margin-top: 1rem; color: var(--muted); }
-    .cover summary { cursor: pointer; color: var(--forest); font-size: .9rem; }
+
+    .site-footer {
+      padding: 1rem clamp(1rem, 5vw, 4rem);
+      background: var(--panel);
+      border-top: 1px solid var(--line);
+    }
+
+    .site-footer details {
+      width: 100%;
+      max-width: 67rem;
+      margin-inline: auto;
+    }
+
+    .site-footer summary {
+      display: list-item;
+      cursor: pointer;
+      padding-block: .8rem;
+      color: var(--forest);
+      font-size: .9rem;
+    }
+
+    .site-footer p { max-width: 62ch; }
+    .site-footer p + p { margin-top: .55rem; }
 
     .app-shell {
       display: grid;
@@ -128,7 +148,6 @@
       border-left: 1px solid var(--line);
     }
 
-    .back { color: var(--forest); font-size: .82rem; }
     .eyebrow {
       margin: 0 0 .45rem;
       color: var(--clay);
@@ -335,13 +354,8 @@
         <li>Carrillo Acevedo Michelle</li>
         <li>Mendoza Guerrero Diego</li>
         <li>Soria Zepeda Valeria Ivonne</li>
+        <li>Pineda González Brenda Jacqueline</li>
       </ul>
-      <a class="link-button" href="#contenido">Ver mapa de problemas</a>
-      <details>
-        <summary>Criterios de la entrega</summary>
-        <p>Los procedimientos de Cálculo III se programarán en Python sin delegar las derivadas, integrales u optimización a bibliotecas. Se podrán usar funciones auxiliares para operaciones, datos, gráficas y sistemas de ecuaciones.</p>
-        <p>La entrega prevista incluye tres programas en Colab y un informe en LaTeX (fuente y PDF) que justifique los métodos y distinga las mediciones de los supuestos.</p>
-      </details>
     </div>
   </section>
 
@@ -350,8 +364,7 @@
 
     <aside class="control-panel" aria-labelledby="map-title">
       <header>
-        <a class="back" href="legacy/proyectos.html">← Proyectos hermanos</a>
-        <p class="eyebrow" style="margin-top:1rem">FES Acatlán · Cálculo 3</p>
+        <p class="eyebrow">FES Acatlán · Cálculo 3</p>
         <h2 class="map-title" id="map-title">Mapa de problemas</h2>
       </header>
       <section aria-labelledby="filters-title">
@@ -376,6 +389,14 @@
     </aside>
   </div>
 
+  <footer class="site-footer" id="entrega">
+    <details>
+      <summary>Criterios de la entrega</summary>
+      <p>Los procedimientos de Cálculo III se programarán en Python sin delegar las derivadas, integrales u optimización a bibliotecas. Se podrán usar funciones auxiliares para operaciones, datos, gráficas y sistemas de ecuaciones.</p>
+      <p>La entrega prevista incluye tres programas en Colab y un informe en LaTeX (fuente y PDF) que justifique los métodos y distinga las mediciones de los supuestos.</p>
+    </details>
+  </footer>
+
   <script src="entregas.js"></script>
   <script>
     const SVG_FILE = "mapa_vectorizado.svg";
@@ -387,7 +408,10 @@
       ["Estacionamiento", ["estacionamiento", "estacionamiento", "E"]]
     ]);
     const coordsMode = new URLSearchParams(location.search).get("coords") === "1";
-    if (coordsMode) document.querySelector("#portada").hidden = true;
+    if (coordsMode) {
+      document.querySelector("#portada").hidden = true;
+      document.querySelector("#entrega").hidden = true;
+    }
     const stage = document.querySelector("#contenido");
     const initialInfo = document.querySelector("#info").innerHTML;
     const filters = document.querySelector("#filters");
