@@ -430,6 +430,8 @@
       console.error(error);
     });
 
+    window.addEventListener("resize", () => requestAnimationFrame(() => markerLayer && renderMarkers()));
+
     async function start() {
       const [svgText, rawPoints, deliveries] = await Promise.all([
         fetch(SVG_FILE).then(readTextResponse),
@@ -541,6 +543,10 @@
     }
 
     function renderMarkers() {
+      const mobile = matchMedia("(max-width: 520px)").matches;
+      // La escala del SVG mide cuántos píxeles de pantalla ocupa cada unidad del mapa.
+      const scale = svg.getScreenCTM()?.a || 1;
+      const r = mobile ? 22 / scale : 25;
       markerLayer.replaceChildren();
       points.filter(matches).forEach(point => {
         const marker = document.createElementNS("http://www.w3.org/2000/svg", "g");
@@ -554,8 +560,10 @@
         marker.setAttribute("aria-label", `${point.nombre}, ${point.categoria}${point.demo ? ", Ubicación por confirmar" : ""}`);
 
         const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-        circle.setAttribute("r", matchMedia("(max-width:520px)").matches ? "38" : "25");
-        marker.append(circle, markerIcon(point));
+        circle.setAttribute("r", r);
+        const text = markerIcon(point);
+        if (mobile) text.style.fontSize = (r * 1.05) + "px";
+        marker.append(circle, text);
         marker.addEventListener("click", () => selectPoint(point.id));
         marker.addEventListener("keydown", event => {
           if (event.key === "Enter" || event.key === " ") {
