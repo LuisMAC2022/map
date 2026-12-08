@@ -9,3 +9,10 @@ proyectos archivados en `legacy/`.
 
 Las fichas iniciales de agua, PET y estacionamiento describen el plan de
 trabajo. La entrega final sustituye el `resultados.json` de su carpeta.
+
+## Exportar un mapa de puntos
+
+En `generador.html`, **Descargar mapa PNG** genera la imagen con la leyenda y
+**Descargar puntos JSON** guarda los nombres y coordenadas `x`, `y` en el mismo
+orden. El JSON incluye las dimensiones del plano, sin la leyenda: el origen
+es la esquina superior izquierda, X crece a la derecha e Y hacia abajo.

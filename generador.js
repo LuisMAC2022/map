@@ -10,6 +10,7 @@ const yInput = document.querySelector("#y");
 const statusLine = document.querySelector("#status");
 const list = document.querySelector("#list");
 const download = document.querySelector("#download");
+const downloadJson = document.querySelector("#download-json");
 const points = [];
 let ready = false;
 
@@ -24,7 +25,8 @@ base.onload = () => {
   drawMap();
 };
 base.onerror = () => { statusLine.textContent = "No se pudo cargar el plano. Recarga la página para reintentar."; };
-base.src = "mapa_vectorizado.svg";
+const mapFile = "mapa_vectorizado.svg";
+base.src = mapFile;
 
 function drawMap(showSelection = true) {
   context.clearRect(0, 0, map.width, map.height);
@@ -94,7 +96,7 @@ function refresh() {
     item.append(point.name, remove);
     return item;
   }));
-  download.disabled = points.length === 0;
+  download.disabled = downloadJson.disabled = points.length === 0;
   drawMap();
 }
 
@@ -121,10 +123,31 @@ download.addEventListener("click", () => {
       statusLine.textContent = "No se pudo generar la imagen.";
       return;
     }
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(blob);
-    link.download = "mapa-de-puntos.png";
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+    saveDownload(blob, "mapa-de-puntos.png");
   }, "image/png");
 });
+
+downloadJson.addEventListener("click", () => {
+  const data = {
+    version: 1,
+    mapa: {
+      archivo: mapFile,
+      ancho: map.width,
+      alto: map.height,
+      origen: "superior-izquierdo",
+      unidades: "px"
+    },
+    puntos: points.map(({ name, x, y }) => ({ nombre: name, x, y }))
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2) + "\n"], { type: "application/json" });
+  saveDownload(blob, "mapa-de-puntos.json");
+});
+
+function saveDownload(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
