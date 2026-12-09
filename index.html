@@ -565,7 +565,9 @@
   <noscript><p class="noscript">La presentación necesita JavaScript. El mapa y los problemas siguen disponibles abajo.</p></noscript>
 
   <div class="app-shell">
-    <main id="contenido" class="map-stage" aria-label="Mapa de problemas de Cálculo 3" tabindex="-1"></main>
+    <main id="contenido" class="map-stage" aria-label="Mapa de problemas de Cálculo 3" tabindex="-1">
+      <p class="empty-state">Cargando mapa… Si no aparece, usa la lista de problemas.</p>
+    </main>
 
     <aside class="control-panel" aria-labelledby="map-title">
       <header>
@@ -589,7 +591,12 @@
       </section>
       <section aria-labelledby="results-title">
         <h2 id="results-title">Puntos visibles <span id="result-count" aria-live="polite"></span></h2>
-        <div class="result-list" id="results"></div>
+        <div class="result-list" id="results">
+          <a class="result-card" href="problema.html?id=agua">Agua estancada</a>
+          <a class="result-card" href="problema.html?id=basura">Contenedores de PET</a>
+          <a class="result-card" href="problema.html?id=estacionamiento">Estacionamiento</a>
+          <a class="result-card" href="problema.html?id=fes_directo">Parada FES Directo</a>
+        </div>
       </section>
     </aside>
   </div>
