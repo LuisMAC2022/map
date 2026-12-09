@@ -154,7 +154,17 @@
       beat.querySelector(".linea").textContent = data.linea;
       beat.querySelector(".pregunta").textContent = data.pregunta;
       beat.querySelector(".formal").hidden = true;
-      beat.querySelector("a").href = `problema.html?id=${id}`;
+      const link = beat.querySelector("a");
+      link.href = `?problema=${id}#contenido`;
+      link.addEventListener("click", event => {
+        if (!window.CampusVista || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        window.CampusVista.select(id);
+        if (location.hash !== "#contenido") location.hash = "contenido";
+        const campus = document.querySelector("#contenido");
+        campus.scrollIntoView();
+        campus.focus({ preventScroll: true });
+      });
       beatsBox.insertBefore(beat, anchor);
     });
 
@@ -573,6 +583,7 @@
 
   // ---------- Modo presentación: flechas, espacio y F ----------
   addEventListener("keydown", event => {
+    if (event.defaultPrevented || event.target.closest?.("#contenido")) return;
     if (event.target.closest?.("input, textarea, select, button, a") && event.key !== "Escape") return;
     const rect = film.getBoundingClientRect();
     if (rect.bottom < innerHeight * .5 || rect.top > innerHeight * .5) return;

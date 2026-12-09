@@ -195,7 +195,11 @@ const chooseGate = list => list[Math.floor(rand() * list.length)];
 
 function spawnBottle(cafe) {
   let best = null, bl = Infinity;
-  containers().forEach(c => { const p = [cafe.p, ...route(cafe.cell, c, false)]; const l = pathLen(p); if (l < bl) { bl = l; best = p; } });
+  const locations = active === "act" ? nodes.contActP : nodes.contPropP;
+  containers().forEach((c, i) => {
+    const path = [cafe.p, ...route(cafe.cell, c, false), locations[i]], length = pathLen(path);
+    if (length < bl) { bl = length; best = path; }
+  });
   S.bottles.push({ path: best, i: 0, s: 0, pos: best[0].slice(), len: bl });
 }
 const pathLen = p => p.reduce((s, q, i) => i ? s + dist(q, p[i - 1]) : 0, 0);
@@ -293,58 +297,105 @@ const fmt = t => { const h = Math.floor(t), m = Math.floor((t - h) * 60); return
 
 // ===== Dibujo =====
 const scene = $("scene"), ctx = scene.getContext("2d"), chart = $("chart"), cctx = chart.getContext("2d");
-let scale = 1, dpr = 1;
+const vista = window.CampusVista;
+let dpr = 1;
 function resize() {
   dpr = Math.min(2, devicePixelRatio || 1);
-  const r = scene.getBoundingClientRect(); scale = r.width / W;
+  const r = scene.getBoundingClientRect();
   scene.width = Math.round(r.width * dpr); scene.height = Math.round(r.height * dpr);
-  const c = chart.getBoundingClientRect(); chart.width = Math.round(c.width * dpr); chart.height = Math.round(c.height * dpr);
+  const c = chart.getBoundingClientRect();
+  chart.width = Math.round(c.width * dpr); chart.height = Math.round(c.height * dpr);
 }
 const probe = document.createElement("i"); probe.hidden = true; document.body.append(probe);
 const col = name => { probe.style.color = `var(${name})`; return getComputedStyle(probe).color; };
 let C = {};
 function colors() { C = { directo: col("--directo"), peaton: col("--peaton"), auto: col("--auto"), ochre: col("--ochre"), agua: col("--agua"), clay: col("--clay"), forest: col("--forest"), ink: col("--ink"), muted: col("--muted"), line: col("--line") }; }
 function dot(p, r, fill) { ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 7); ctx.fillStyle = fill; ctx.fill(); }
-function label(text, p, color) { ctx.font = `600 ${13 / scale}px system-ui,sans-serif`; ctx.lineWidth = 4 / scale; ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.strokeText(text, p[0], p[1]); ctx.fillStyle = color; ctx.fillText(text, p[0], p[1]); }
+// propósito: compone solo la capa visible, en la misma cámara que el plano y los pines.
 function draw() {
-  ctx.setTransform(dpr * scale, 0, 0, dpr * scale, 0, 0);
-  ctx.clearRect(0, 0, W, H);
-  const u = 1 / scale;                           // un pixel CSS en unidades del mapa
-  if (SHOW_GRID) { for (let c = 0; c < cost.length; c++) if (cost[c] !== 1) { const [x, y] = posOf(c); ctx.fillStyle = cost[c] ? "rgba(0,120,255,.18)" : "rgba(255,0,0,.25)"; ctx.fillRect(x - 2, y - 2, 4, 4); } }
-  // agua
-  if (S.V > .05) { const r = Math.sqrt(S.V) * 14; ctx.save(); ctx.translate(...nodes.aguaP); ctx.scale(1, .55); dot([0, 0], r, "rgba(17,99,140,.45)"); ctx.restore(); }
-  // estacionamiento
-  ctx.lineWidth = 1.2 * u;
-  for (const s of slots) { ctx.save(); ctx.translate(...s.p); ctx.rotate(Math.atan2(CFG.estacionamiento.u[1], CFG.estacionamiento.u[0])); ctx.strokeStyle = "rgba(56,68,80,.35)"; ctx.strokeRect(-8, -5, 16, 10); if (s.car && s.car.state === "parked") { ctx.fillStyle = C.auto; ctx.fillRect(-7, -4, 14, 8); } ctx.restore(); }
-  // contenedores
-  [["act", nodes.contActP], ["prop", nodes.contPropP]].forEach(([k, list]) => list.forEach(p => {
-    const on = k === active, s = Math.max(9, 7 * u);
-    ctx.lineWidth = 2 * u; ctx.strokeStyle = on ? C.forest : "rgba(24,50,41,.35)"; ctx.fillStyle = on ? C.forest : "rgba(255,255,255,.7)";
-    ctx.fillRect(p[0] - s / 2, p[1] - s / 2, s, s); ctx.strokeRect(p[0] - s / 2, p[1] - s / 2, s, s);
-  }));
-  // cafeterías
-  nodes.cafes.forEach(c => { dot(c.p, Math.max(8, 6 * u), C.ochre); ctx.fillStyle = "#fff"; ctx.font = `700 ${Math.max(10, 9 * u)}px system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("C", c.p[0], c.p[1] + .5); });
-  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
-  // autobús
-  for (const b of S.buses) {
-    const puerta = nodes.peato[0].p;
-    const [a, z, k] = b.x < .85
-      ? [CFG.bus.desde, puerta, b.x / .85]
-      : [puerta, CFG.bus.hasta, (b.x - .85) / .15];
-    const p = [a[0] + (z[0] - a[0]) * k, a[1] + (z[1] - a[1]) * k];
-    ctx.save(); ctx.translate(...p); ctx.rotate(Math.atan2(z[1] - a[1], z[0] - a[0])); ctx.fillStyle = C.directo; ctx.beginPath(); ctx.roundRect(-20, -7, 40, 14, 4); ctx.fill(); ctx.fillStyle = "rgba(255,255,255,.7)"; ctx.fillRect(-14, -4, 26, 3); ctx.restore();
+  const { sx, sy, x, y, zoom } = vista.camera();
+  if (!sx || !sy) return;
+  ctx.resetTransform();
+  ctx.clearRect(0, 0, scene.width, scene.height);
+  ctx.setTransform(dpr * sx, 0, 0, dpr * sy, dpr * x, dpr * y);
+  const u = 1 / sx, detail = zoom >= 1.8, layer = vista.layer();
+  if (SHOW_GRID) { for (let c = 0; c < cost.length; c++) if (cost[c] !== 1) { const [gx, gy] = posOf(c); ctx.fillStyle = cost[c] ? "rgba(0,120,255,.18)" : "rgba(255,0,0,.25)"; ctx.fillRect(gx - 2, gy - 2, 4, 4); } }
+
+  if (layer === "agua") {
+    const r = Math.max(Math.sqrt(S.V) * 14, 5 * u);
+    ctx.save(); ctx.translate(...nodes.aguaP); ctx.scale(1, .55);
+    dot([0, 0], r, S.V > .05 ? "rgba(17,99,140,.55)" : "rgba(17,99,140,.22)");
+    ctx.strokeStyle = "#11638c"; ctx.lineWidth = 1.5 * u; ctx.stroke();
+    ctx.restore();
   }
-  // autos en movimiento
-  for (const c of S.cars) if (c.state !== "parked") { ctx.fillStyle = c.state === "rej" ? C.clay : C.auto; ctx.fillRect(c.pos[0] - 7, c.pos[1] - 4, 14, 8); }
-  // personas
-  const r = Math.max(2.4 * u, 3.2);
-  for (const p of S.people) if (p.state !== "inside" && !(p.delay > 0)) dot([p.pos[0] + p.jitter[0], p.pos[1] + p.jitter[1]], r, C[p.kind]);
-  for (const b of S.bottles) dot(b.pos, r * .7, C.ochre);
-  // rótulos
-  label("Parada FES Directo", [CFG.parada[0] - 30, CFG.parada[1] - 18], C.directo);
-  label("Estacionamiento", [slots[0].p[0] - 95, slots[0].p[1] - 18], C.auto);
+  if (layer === "estacionamiento") {
+    ctx.lineWidth = 1.2 * u;
+    for (const slot of slots) {
+      ctx.save(); ctx.translate(...slot.p); ctx.rotate(Math.atan2(CFG.estacionamiento.u[1], CFG.estacionamiento.u[0]));
+      if (detail) { ctx.strokeStyle = "rgba(56,68,80,.6)"; ctx.strokeRect(-8, -5, 16, 10); }
+      if (slot.car?.state === "parked") { ctx.fillStyle = C.auto; ctx.fillRect(-7, -4, 14, 8); }
+      ctx.restore();
+    }
+    for (const c of S.cars) if (c.state !== "parked") {
+      ctx.fillStyle = c.state === "rej" ? "#a83d25" : C.auto;
+      const w = Math.max(14, 7 * u), h = Math.max(8, 4 * u);
+      ctx.fillRect(c.pos[0] - w / 2, c.pos[1] - h / 2, w, h);
+    }
+  }
+  if (layer === "fes_directo") {
+    for (const b of S.buses) {
+      const puerta = nodes.peato[0].p;
+      const [a, z, k] = b.x < .85
+        ? [CFG.bus.desde, puerta, b.x / .85]
+        : [puerta, CFG.bus.hasta, (b.x - .85) / .15];
+      const px = a[0] + (z[0] - a[0]) * k, py = a[1] + (z[1] - a[1]) * k;
+      ctx.save(); ctx.translate(px, py); ctx.rotate(Math.atan2(z[1] - a[1], z[0] - a[0]));
+      ctx.scale(Math.max(1, .45 * u), Math.max(1, .45 * u));
+      ctx.fillStyle = C.directo; ctx.beginPath(); ctx.roundRect(-20, -7, 40, 14, 4); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.fillRect(-14, -4, 26, 3); ctx.restore();
+    }
+  }
+  if (detail && (layer === "general" || layer === "fes_directo")) {
+    for (const p of S.people) {
+      if (p.state === "inside" || p.delay > 0 || (layer === "fes_directo" && p.kind === "auto")) continue;
+      dot([p.pos[0] + p.jitter[0], p.pos[1] + p.jitter[1]], Math.max(2.3 * u, 3.2), C[p.kind]);
+    }
+  }
+  if (layer === "basura") drawPet(u, detail);
 }
+
+// propósito: distingue cafeterías, destinos activos y trayectos de las botellas.
+function drawPet(u, detail) {
+  if (detail) {
+    ctx.strokeStyle = "rgba(105,65,3,.40)"; ctx.lineWidth = 1.2 * u;
+    ctx.beginPath();
+    for (const b of S.bottles) {
+      ctx.moveTo(...b.path[0]);
+      for (let i = 1; i <= b.i; i++) ctx.lineTo(...b.path[i]);
+      ctx.lineTo(...b.pos);
+    }
+    ctx.stroke();
+  }
+  for (const p of (active === "act" ? nodes.contActP : nodes.contPropP)) {
+    const s = (detail ? 10 : 7) * u;
+    ctx.fillStyle = "#216741"; ctx.strokeStyle = "#fff"; ctx.lineWidth = u;
+    ctx.fillRect(p[0] - s / 2, p[1] - s / 2, s, s);
+    ctx.strokeRect(p[0] - s / 2, p[1] - s / 2, s, s);
+  }
+  for (const c of nodes.cafes) {
+    dot(c.p, (detail ? 7 : 4) * u, "#a86710");
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = u; ctx.stroke();
+    if (detail) {
+      ctx.fillStyle = "#fff"; ctx.font = `700 ${9 * u}px system-ui`;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("C", ...c.p);
+    }
+  }
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  for (const b of S.bottles) dot(b.pos, (detail ? 3.6 : 2.4) * u, "#714303");
+}
+
 function drawChart() {
+  if (!chart.width || !chart.height) return;
   const w = chart.width / dpr, h = chart.height / dpr, L = 34, R = 42, T = 8, B = 20;
   cctx.setTransform(dpr, 0, 0, dpr, 0, 0); cctx.clearRect(0, 0, w, h);
   const X = t => L + (t - CFG.inicio) / (CFG.fin - CFG.inicio) * (w - L - R);
@@ -377,25 +428,54 @@ function hud() {
   $("s-pet").textContent = fmtN(S.pet * P);
   $("s-dist").textContent = `Distancia media cafetería→contenedor: ${Math.round(nodes.dAct)} m de referencia · ${Math.round(nodes.dProp)} m propuestos`;
   $("s-agua").textContent = S.V.toFixed(1) + " m³";
+  $("caption").hidden = vista.layer() !== "general";
 }
 
 // ===== Ciclo =====
-let running = !reduced, last = 0;
+let running = !reduced && params.get("coords") !== "1", last = 0, lastHud = -Infinity, visible = false;
+new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe($("contenido"));
 function frame(ts) {
   const dt = Math.min(.05, (ts - (last || ts)) / 1000); last = ts;
-  if (running && !S.done) step(dt);
-  if (S.done && running) setRunning(false);
-  draw(); drawChart(); hud();
+  if (visible) {
+    if (running && !S.done) step(dt);
+    if (S.done && running) setRunning(false);
+    draw();
+    if (ts - lastHud >= 100) { hud(); drawChart(); lastHud = ts; }
+  }
   requestAnimationFrame(frame);
 }
 function setRunning(v) { running = v; $("play").textContent = running ? "Pausar" : S.done ? "Ver otra vez" : "Reproducir"; }
-$("play").onclick = () => { if (!S) return; if (S.done) reset(); setRunning(!running || S.done); };
+$("play").onclick = () => { if (!S) return; if (S.done) { reset(); setRunning(true); } else setRunning(!running); };
 $("reset").onclick = () => { if (!S) return; reset(); setRunning(true); };
 $("speed").onchange = e => speed = +e.target.value;
-[["c-act", "act"], ["c-prop", "prop"]].forEach(([id, k]) => $(id).onclick = () => { active = k; $("c-act").setAttribute("aria-pressed", k === "act"); $("c-prop").setAttribute("aria-pressed", k === "prop"); if (S) say(k === "prop" ? "Contenedores propuestos: centroide ponderado de las cafeterías que atiende cada uno." : "Contenedores de referencia del proyecto PET."); });
+[["c-act", "act"], ["c-prop", "prop"]].forEach(([id, k]) => $(id).onclick = () => { active = k; $("c-act").setAttribute("aria-pressed", k === "act"); $("c-prop").setAttribute("aria-pressed", k === "prop"); if (S) displayPetSites(); });
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", colors);
 new MutationObserver(colors).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 const ro = new ResizeObserver(resize); ro.observe($("map")); ro.observe(chart);
+
+let archivedPet = [];
+// propósito: publica el directorio PET correspondiente al escenario visible.
+function displayPetSites() {
+  const containers = active === "act" ? archivedPet : nodes.contPropP.map(([x, y], i) =>
+    ({ x, y, nombre: "Propuesta " + (i + 1) }));
+  const cafes = nodes.cafes.map((c, i) => ({ x: c.p[0], y: c.p[1], nombre: "Cafetería " + (i + 1) }));
+  vista.setPetSites([...cafes, ...containers].map(p => ({ x: p.x, y: p.y,
+    label: `${p.nombre} · X ${+p.x.toFixed(2)}, Y ${+p.y.toFixed(2)}` })));
+}
+
+// propósito: dirige la cámara a la zona del modelo, no a un marcador de navegación.
+function enfoque(layer) {
+  if (!nodes) return null;
+  if (layer === "fes_directo") return [...CFG.parada, 2.8];
+  if (layer === "agua") return [...nodes.aguaP, 3.4];
+  if (layer === "estacionamiento") {
+    const middle = slots[Math.floor(slots.length / 2)].p;
+    return [...middle, 3.1];
+  }
+  if (layer === "basura") return [717, 486, 1.65];
+  return null;
+}
+window.CampusSimulacion = { enfoque };
 
 async function boot() {
   const img = $("base");
@@ -406,8 +486,8 @@ async function boot() {
     ]);
     CFG.entradas = entradas;
     CFG.cafeterias = cafes.map(c => ({ n: c.nombre, p: [c.x, c.y], w: 1 }));
-    CFG.contenedoresActuales = contenedores.filter(p => p.categoria === "Contenedor de PET" && Number.isFinite(p.x) && Number.isFinite(p.y))
-      .map(p => [p.x, p.y]);
+    archivedPet = contenedores.filter(p => p.categoria === "Contenedor de PET" && Number.isFinite(p.x) && Number.isFinite(p.y));
+    CFG.contenedoresActuales = archivedPet.map(p => [p.x, p.y]);
     if (!CFG.contenedoresActuales.length) throw new Error("Sin contenedores.");
     buildGrid(img);
     conectarRejilla(snap(CFG.parada));
@@ -427,10 +507,10 @@ async function boot() {
     contAct: CFG.contenedoresActuales.map(cell), contProp: propuestos.map(cell),
     dAct: meanDist(CFG.cafeterias, CFG.contenedoresActuales), dProp: meanDist(CFG.cafeterias, propuestos)
   };
-  nodes.contActP = nodes.contAct.map(posOf); nodes.contPropP = nodes.contProp.map(posOf);
+  nodes.contActP = CFG.contenedoresActuales; nodes.contPropP = propuestos;
   [nodes.parada, nodes.lotPed, ...nodes.peato.map(p => p.cell), ...nodes.coches.map(p => p.cell)].forEach(treeFrom);
   $("loading").remove();
-  colors(); resize(); reset(); setRunning(running);
+  colors(); resize(); reset(); setRunning(running); displayPetSites(); hud();
   if (DEBUG) window.__sim = { S: () => S, nodes, slots, cost, step };
   requestAnimationFrame(frame);
 }

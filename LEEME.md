@@ -29,17 +29,22 @@ mapa hace llegar a alguien más.
 
 ## Herramientas
 
-Desde el panel del mapa, selecciona **Crear mapa de puntos** para abrir
+Desde **Supuestos y herramientas** en el mapa, selecciona **Crear mapa de puntos** para abrir
 `herramientas/generador.html`. Puedes añadir puntos sobre el plano o escribir
 sus coordenadas, y exportar la imagen PNG o los nombres y las coordenadas X/Y
 en JSON. El enlace antiguo `generador.html` redirige a la nueva ubicación.
 
 ## Simulación de un día en Acatlán
 
-La escena «Llegan los demás» enlaza a `simulacion.html`: reloj, flujos
-peatonales y vehiculares, estacionamiento, PET y lluvia. La película y la
-simulación comparten las cuatro entradas de `data/simulacion/entradas.json`
-(dos para peatones y dos para autos, sin marcadores ni etiquetas) y las
-cafeterías de `data/basura/cafeterias.json`. El panel interactivo usa los
-contenedores de referencia de `legacy/puntos.json`. Las tasas, rutas
-aproximadas y ubicaciones propuestas son ilustrativas, no mediciones.
+La escena «Llegan los demás» conduce a **El campus en vivo** (`#contenido`).
+El mapa es la vista general de la simulación: los botones de cámara cambian
+el encuadre, no la hora ni el estado. Seleccionar un problema cambia solo
+la capa visible; **Enfocar** lleva a la zona del modelo. Las fichas y Colab
+siguen accesibles desde cada capa. Las URL antiguas `simulacion.html` y
+`mapa-pet.html` llevan a la vista unificada; la segunda preselecciona PET.
+
+La película y la simulación comparten las cuatro entradas de
+`data/simulacion/entradas.json` (dos de peatones y dos de autos, invisibles)
+y las cafeterías de `data/basura/cafeterias.json`. PET muestra el escenario
+de referencia de `legacy/puntos.json` o el propuesto. Las tasas, rutas y
+ubicaciones propuestas son ilustrativas, no mediciones.

@@ -86,53 +86,6 @@
     .site-footer p { max-width: 62ch; }
     .site-footer p + p { margin-top: .55rem; }
 
-    .app-shell {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 390px;
-      min-height: 100vh;
-    }
-
-    .map-stage {
-      position: relative;
-      display: grid;
-      place-items: center;
-      overflow: auto;
-      padding: 1.25rem;
-      background: radial-gradient(ellipse at 50% 40%, #141a24, var(--paper) 75%);
-    }
-
-    .map-stage svg {
-      width: min(100%, 1180px);
-      height: auto;
-      aspect-ratio: 1448 / 1086;
-      background: transparent;
-      filter: brightness(.86) saturate(.8) sepia(.25) hue-rotate(-12deg);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      box-shadow: var(--shadow);
-      touch-action: manipulation;
-    }
-
-    .control-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      max-height: 100vh;
-      overflow: auto;
-      padding: 1.15rem;
-      background: var(--panel);
-      border-left: 1px solid var(--line);
-    }
-
-    .eyebrow {
-      margin: 0 0 .45rem;
-      color: var(--clay);
-      font-size: .7rem;
-      font-weight: 850;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
-
     h1, h2, p { margin-top: 0; }
 
     .map-title {
@@ -154,160 +107,6 @@
       color: var(--muted);
       font-size: .86rem;
       line-height: 1.48;
-    }
-
-    .notice {
-      border-left: 4px solid var(--ochre);
-      border-radius: 0 .7rem .7rem 0;
-      padding: .7rem .8rem;
-      color: var(--ochre);
-      background: #1f1a10;
-      font-size: .76rem;
-      line-height: 1.42;
-    }
-
-    label {
-      display: grid;
-      gap: .4rem;
-      color: var(--ink);
-      font-size: .82rem;
-      font-weight: 750;
-    }
-
-    input, button, .link-button {
-      border: 1px solid var(--line);
-      border-radius: .7rem;
-      padding: .7rem .78rem;
-      color: var(--ink);
-      background: var(--panel-2);
-    }
-
-    input { width: 100%; }
-
-    button, .link-button { cursor: pointer; }
-
-    .link-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      color: var(--paper);
-      background: var(--forest);
-      border-color: var(--forest);
-      font-size: .78rem;
-      font-weight: 800;
-      text-decoration: none;
-    }
-
-    .filter-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .42rem;
-    }
-
-    .filter-list button {
-      padding: .48rem .62rem;
-      font-size: .72rem;
-      font-weight: 700;
-    }
-
-    .filter-list button:hover { border-color: var(--forest); }
-
-    button[data-active="true"] {
-      border-color: var(--forest);
-      color: var(--paper);
-      background: var(--forest);
-    }
-
-    .info-card {
-      display: grid;
-      gap: .45rem;
-      min-height: 8rem;
-      border: 1px solid var(--line);
-      border-radius: .85rem;
-      padding: .85rem;
-      background: var(--panel-2);
-    }
-
-    .info-card h2 { margin: 0; font-size: 1rem; }
-    .info-card p { font-size: .78rem; }
-    .info-card b { color: var(--ink); }
-
-    .result-list { display: grid; gap: .5rem; }
-
-    .result-card {
-      display: grid;
-      gap: .22rem;
-      width: 100%;
-      text-align: left;
-      background: var(--panel-2);
-    }
-
-    .result-card:hover,
-    .result-card[data-active="true"] { border-color: var(--forest); }
-
-    .result-card[data-active="true"] {
-      box-shadow: inset 4px 0 0 var(--forest);
-      color: var(--ink);
-      background: #13221a;
-    }
-
-    .result-card strong { font-size: .82rem; }
-    .result-card span { color: var(--muted); font-size: .71rem; line-height: 1.35; }
-
-    .marker { cursor: pointer; }
-
-    .marker circle {
-      stroke: var(--paper);
-      stroke-width: 2;
-      vector-effect: non-scaling-stroke;
-      filter: drop-shadow(0 0 6px var(--pin));
-    }
-
-    .marker circle { fill: var(--pin); }
-    .marker text {
-      fill: var(--paper);
-      font: 800 27px system-ui, sans-serif;
-      text-anchor: middle;
-      dominant-baseline: central;
-      pointer-events: none;
-    }
-
-
-    .marker:focus-visible circle,
-    .marker[data-active="true"] circle {
-      stroke: #fff6dc;
-      stroke-width: 4;
-    }
-
-
-
-    .empty-state {
-      border: 1px dashed var(--line);
-      border-radius: .8rem;
-      padding: 1rem;
-      color: var(--muted);
-      font-size: .78rem;
-      text-align: center;
-    }
-
-    @media (max-width: 920px) {
-      .app-shell { grid-template-columns: 1fr; }
-      .map-stage { min-height: 0; }
-      .control-panel { max-height: none; border-top: 1px solid var(--line); border-left: 0; }
-    }
-
-    @media (max-width: 520px) {
-      .map-stage { padding: .65rem; }
-      .control-panel { padding: .9rem; }
-    }
-
-    .swatch { display: inline-block; width: .72em; height: .72em; border-radius: 50%; background: var(--pin); margin-right: .4em; border: 1px solid currentColor; }
-    .controls { display: grid; gap: .6rem; }
-    .controls[hidden] { display: none; }
-    select, textarea { width: 100%; font: inherit; padding: .5rem; }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
     }
 
     /* ---------- Película ---------- */
@@ -480,6 +279,7 @@
       .opening [class*="reveal-"] { animation: none; opacity: 1; }
     }
   </style>
+  <link rel="stylesheet" href="campus.css">
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al mapa</a>
@@ -526,7 +326,7 @@
           <p class="linea">Quien llega ocupa un lugar. Quien ocupa un lugar come, bebe y tira algo. Y el campus, bajo la lluvia, lo recibe todo.</p>
           <p class="pregunta">Cuatro preguntas, un mismo campus. Lo que pasa en una toca a las demás.</p>
           <p class="hint">Toca el mapa y llegará alguien más.</p>
-          <a class="more" href="simulacion.html">Abrir la simulación del día →</a>
+          <a class="more" href="#contenido">Explorar el campus en vivo →</a>
         </div>
       </section>
 
@@ -565,19 +365,57 @@
   </section>
   <noscript><p class="noscript">La presentación necesita JavaScript. El mapa y los problemas siguen disponibles abajo.</p></noscript>
 
-  <div class="app-shell">
-    <main id="contenido" class="map-stage" aria-label="Mapa de problemas de Cálculo 3" tabindex="-1"></main>
-
-    <aside class="control-panel" aria-labelledby="map-title">
-      <header>
-        <p class="eyebrow">FES Acatlán · Cálculo 3</p>
-        <h2 class="map-title" id="map-title">Mapa de problemas</h2>
-      </header>
-      <a class="link-button" href="herramientas/generador.html">Crear mapa de puntos</a>
-      <section aria-labelledby="filters-title">
-        <h2 id="filters-title">Filtrar por categoría</h2>
-        <div class="filter-list" id="filters"></div>
-      </section>
+  <main class="campus" id="contenido" tabindex="-1" aria-labelledby="map-title">
+    <header class="campus-head">
+      <div>
+        <p class="campus-kicker">FES Acatlán · Cálculo III</p>
+        <h2 id="map-title">El campus en vivo</h2>
+        <p id="map-help">Elige un problema para ver su capa. Acércate para ver el movimiento.</p>
+      </div>
+      <nav class="campus-filters" id="filters" aria-label="Seleccionar problema"></nav>
+    </header>
+    <div class="campus-layout">
+      <div class="campus-plan">
+        <div class="campus-map" id="map" role="group" aria-label="Mapa interactivo de FES Acatlán" aria-describedby="map-help" tabindex="0">
+          <img id="base" src="mapa_vectorizado.svg" alt="Plano isométrico de la FES Acatlán" width="1448" height="1086" draggable="false">
+          <canvas id="scene" aria-hidden="true"></canvas>
+          <div id="poi-markers" aria-label="Problemas en el plano"></div>
+          <span class="campus-loading" id="loading" role="status">Preparando la simulación…</span>
+        </div>
+        <div class="campus-zoom" role="group" aria-label="Cámara del mapa">
+          <button id="zoom-out" type="button" aria-label="Alejar" disabled>−</button>
+          <button id="zoom-in" type="button" aria-label="Acercar">+</button>
+          <button id="zoom-all" type="button" disabled>Vista general</button>
+          <button id="focus-layer" type="button" hidden>Enfocar</button>
+        </div>
+      </div>
+      <aside class="campus-side" aria-label="Estado y controles de la simulación">
+        <div class="campus-clock" id="clock">06:00<small id="phase">Antes de las primeras clases</small></div>
+      <dl class="stats">
+        <div class="stat" style="--c:var(--ink)"><i></i><dt>Personas en el campus</dt><dd id="s-campus">0</dd></div>
+        <div class="stat" data-capa="fes_directo" hidden style="--c:var(--directo)"><i></i><dt>Bajan del FES Directo</dt><dd id="s-directo">0</dd><span class="sub" id="s-bus">Sin autobuses todavía</span></div>
+        <div class="stat" data-capa="fes_directo" hidden style="--c:var(--peaton)"><i></i><dt>Entran a pie</dt><dd id="s-peaton">0</dd></div>
+        <div class="stat" data-capa="estacionamiento" hidden style="--c:var(--auto)"><i></i><dt>Estacionamiento</dt><dd id="s-park">0 %</dd><div class="meter"><b id="s-meter"></b></div><span class="sub" id="s-rech">Ningún auto sin lugar</span></div>
+        <div class="stat" data-capa="basura" hidden style="--c:var(--ochre)"><i></i><dt>Botellas PET depositadas</dt><dd id="s-pet">0</dd><span class="sub" id="s-dist"></span></div>
+        <div class="stat" data-capa="agua" hidden style="--c:var(--agua)"><i></i><dt>Agua estancada (A4)</dt><dd id="s-agua">0.0 m³</dd></div>
+      </dl>
+      <div class="campus-actions">
+        <button id="play" type="button">Pausar</button>
+        <select id="speed" aria-label="Velocidad"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+        <button id="reset" type="button">Reiniciar</button>
+      </div>
+      <div class="campus-actions" data-capa="basura" hidden>
+        <p class="campus-pet-key"><span>Cafetería</span><span>Contenedor</span></p>
+        <div class="seg" role="group" aria-label="Escenario de contenedores de PET">
+          <button type="button" id="c-act" aria-pressed="true">De referencia</button>
+          <button type="button" id="c-prop" aria-pressed="false">Propuestos</button>
+        </div>
+      </div>
+      <div class="campus-actions" data-capa="agua" hidden>
+        <label class="check"><input type="checkbox" id="rain" checked> Lluvia por la tarde</label>
+      </div>
+        <p class="campus-caption" id="caption"></p>
+        <div class="campus-info" id="info"></div>
       <section class="controls" id="coords" hidden>
         <h2>Capturar coordenadas</h2>
         <label>Punto que quieres ubicar<select id="target"></select></label>
@@ -585,16 +423,33 @@
         <label>Coordenadas SVG<textarea id="position" readonly rows="4"></textarea></label>
         <button id="copy" disabled>Copiar objeto JSON</button><span id="copy-status" role="status"></span>
       </section>
-      <section class="info-card" id="info" aria-live="polite">
-        <h2>Selecciona un punto</h2>
-        <p>Pulsa un marcador o elige un punto de la lista para abrir los resultados.</p>
-      </section>
-      <section aria-labelledby="results-title">
-        <h2 id="results-title">Puntos visibles <span id="result-count" aria-live="polite"></span></h2>
-        <div class="result-list" id="results"></div>
-      </section>
-    </aside>
-  </div>
+        <noscript>
+          <p>Activa JavaScript para explorar el campus. También puedes abrir las fichas:</p>
+          <ul>
+            <li><a href="problema.html?id=fes_directo">Parada FES Directo</a></li>
+            <li><a href="problema.html?id=estacionamiento">Estacionamiento</a></li>
+            <li><a href="problema.html?id=basura">Contenedores de PET</a></li>
+            <li><a href="problema.html?id=agua">Agua estancada</a></li>
+          </ul>
+        </noscript>
+      </aside>
+    </div>
+    <details class="chart">
+        <summary>Tasas de llegada y ocupación</summary>
+        <div class="legend">
+          <span style="--c:var(--directo)">FES Directo (personas/h)</span>
+          <span style="--c:var(--peaton)">A pie, ambas entradas</span>
+          <span style="--c:var(--auto)">En auto (personas/h)</span>
+          <span style="--c:var(--clay)">Estacionamiento ocupado (%)</span>
+        </div>
+        <div class="fig"><canvas id="chart"></canvas></div>
+    </details>
+    <details class="campus-notes">
+      <summary>Supuestos y herramientas</summary>
+      <p>Escenario ilustrativo, no mediciones. Un punto representa unas diez personas y un cuadro unos diez autos. Las rutas y tasas son aproximadas; las entradas no se dibujan.</p>
+      <a href="herramientas/generador.html">Crear mapa de puntos</a>
+    </details>
+  </main>
 
   <footer class="site-footer" id="entrega">
     <details>
@@ -608,269 +463,7 @@
   <script src="escenas.js"></script>
   <script src="campus-puntos.js"></script>
   <script src="pelicula.js"></script>
-  <script>
-    const SVG_FILE = "mapa_vectorizado.svg";
-    const POINT_FILE = "puntos.json";
-    const categories = new Map([
-      ["Parada FES Directo", ["fes_directo", "directo", "F"]],
-      ["Agua estancada", ["agua", "agua", "≈"]],
-      ["Contenedores de PET", ["basura", "propuesto", "P"]],
-      ["Estacionamiento", ["estacionamiento", "estacionamiento", "E"]]
-    ]);
-    const coordsMode = new URLSearchParams(location.search).get("coords") === "1";
-    if (coordsMode) {
-      document.querySelector("#entrega").hidden = true;
-    }
-    const stage = document.querySelector("#contenido");
-    const initialInfo = document.querySelector("#info").innerHTML;
-    const filters = document.querySelector("#filters");
-    const results = document.querySelector("#results");
-    const info = document.querySelector("#info");
-    const resultCount = document.querySelector("#result-count");
-
-    let svg;
-    let markerLayer;
-    let points = [];
-    let activeCategory = "todas";
-    let activePointId = null;
-
-    start().catch(error => {
-      stage.innerHTML = '<div class="empty-state">No se pudo cargar el mapa. Sirve esta carpeta con un servidor local, por ejemplo <code>python3 -m http.server</code>.</div>';
-      console.error(error);
-    });
-
-    window.addEventListener("resize", () => requestAnimationFrame(() => markerLayer && renderMarkers()));
-
-    async function start() {
-      const [svgText, rawPoints, deliveries] = await Promise.all([
-        fetch(SVG_FILE).then(readTextResponse),
-        fetch(POINT_FILE).then(readJSONResponse),
-        loadDeliveries().catch(error => { console.warn("Entregas no disponibles:", error); return []; })
-      ]);
-
-      const byId = new Map();
-      function add(point, owner) {
-        const category = categories.get(point?.categoria);
-        if (!category || !point.id || (owner && category[0] !== owner)) return;
-        if (!Number.isFinite(point.x) || !Number.isFinite(point.y)) return;
-        byId.set(String(point.id), { ...point, id: String(point.id), problema: category[0] });
-      }
-      rawPoints.forEach(point => add(point));
-      for (const [id, delivery] of deliveries) {
-        if (Array.isArray(delivery?.puntos_mapa)) delivery.puntos_mapa.forEach(point => add(point, id));
-      }
-      points = [...byId.values()];
-      const documentSVG = new DOMParser().parseFromString(svgText, "image/svg+xml");
-      svg = documentSVG.documentElement;
-
-      if (svg.nodeName.toLowerCase() === "parsererror") throw new Error("El SVG del mapa no es válido.");
-      ensureViewBox(svg);
-      useGrayBackground(svg);
-      svg.setAttribute("role", "group");
-      svg.setAttribute("aria-label", "Mapa de problemas de FES Acatlán");
-      svg.removeAttribute("width");
-      svg.removeAttribute("height");
-
-      markerLayer = document.createElementNS("http://www.w3.org/2000/svg", "g");
-      markerLayer.setAttribute("id", "poi-markers");
-      markerLayer.setAttribute("aria-label", "Problemas de Cálculo 3");
-      svg.appendChild(markerLayer);
-      stage.replaceChildren(svg);
-
-      renderFilters();
-      renderAll();
-      if (coordsMode) setupCoordinates();
-    }
-
-    function readTextResponse(response) {
-      if (!response.ok) throw new Error(`No se pudo cargar ${response.url}`);
-      return response.text();
-    }
-
-    function readJSONResponse(response) {
-      if (!response.ok) throw new Error(`No se pudo cargar ${response.url}`);
-      return response.json();
-    }
-
-    function ensureViewBox(svgElement) {
-      if (svgElement.hasAttribute("viewBox")) return;
-      const width = parseFloat(svgElement.getAttribute("width"));
-      const height = parseFloat(svgElement.getAttribute("height"));
-      if (Number.isFinite(width) && Number.isFinite(height)) {
-        svgElement.setAttribute("viewBox", `0 0 ${width} ${height}`);
-      }
-    }
-
-    function useGrayBackground(svgElement) {
-      svgElement.querySelectorAll("[fill]").forEach(element => {
-        if (isNearWhite(element.getAttribute("fill"))) element.setAttribute("fill-opacity", "0");
-      });
-    }
-
-    function isNearWhite(color) {
-      const match = String(color).trim().match(/^#([0-9a-f]{6})$/i);
-      if (!match) return false;
-      const channels = match[1].match(/.{2}/g).map(value => parseInt(value, 16));
-      return channels.every(channel => channel >= 248);
-    }
-
-    function renderFilters() {
-      const options = ["todas", ...categories.keys()];
-      filters.replaceChildren(...options.map(category => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.textContent = category === "todas" ? "Todas" : category;
-        if (categories.has(category)) {
-          const dot = document.createElement("i");
-          dot.className = "swatch";
-          dot.style.setProperty("--pin", `var(--${categories.get(category)[1]})`);
-          button.prepend(dot);
-        }
-        button.dataset.active = String(category === activeCategory);
-        button.setAttribute("aria-pressed", String(category === activeCategory));
-        button.addEventListener("click", () => {
-          activeCategory = category;
-          [...filters.children].forEach(child => {
-            const selected = child === button;
-            child.dataset.active = String(selected);
-            child.setAttribute("aria-pressed", String(selected));
-          });
-          if (!points.some(p => p.id === activePointId && matches(p))) {
-            activePointId = null;
-            info.innerHTML = initialInfo;
-          }
-          renderAll();
-        });
-        return button;
-      }));
-    }
-
-    function renderAll() {
-      if (!markerLayer) return;
-      renderMarkers();
-      renderResults();
-    }
-
-    function renderMarkers() {
-      const mobile = matchMedia("(max-width: 520px)").matches;
-      // La escala del SVG mide cuántos píxeles de pantalla ocupa cada unidad del mapa.
-      const scale = svg.getScreenCTM()?.a || 1;
-      const r = mobile ? 22 / scale : 25;
-      markerLayer.replaceChildren();
-      points.filter(matches).forEach(point => {
-        const marker = document.createElementNS("http://www.w3.org/2000/svg", "g");
-        marker.classList.add("marker");
-        marker.style.setProperty("--pin", `var(--${categories.get(point.categoria)[1]})`);
-        marker.dataset.id = point.id;
-        marker.dataset.active = String(point.id === activePointId);
-        marker.setAttribute("transform", `translate(${point.x} ${point.y})`);
-        marker.setAttribute("tabindex", "0");
-        marker.setAttribute("role", "button");
-        marker.setAttribute("aria-label", `${point.nombre}, ${point.categoria}${point.demo ? ", Ubicación por confirmar" : ""}`);
-
-        const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-        circle.setAttribute("r", r);
-        const text = markerIcon(point);
-        if (mobile) text.style.fontSize = (r * 1.05) + "px";
-        marker.append(circle, text);
-        marker.addEventListener("click", () => selectPoint(point.id));
-        marker.addEventListener("keydown", event => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            selectPoint(point.id);
-          }
-        });
-        markerLayer.appendChild(marker);
-      });
-    }
-
-    function renderResults() {
-      const visible = points.filter(matches);
-      resultCount.textContent = `(${visible.length})`;
-      if (!visible.length) {
-        results.innerHTML = '<div class="empty-state">No hay puntos en esta categoría.</div>';
-        return;
-      }
-
-      results.replaceChildren(...visible.map(point => {
-        const card = document.createElement("button");
-        card.type = "button";
-        card.className = "result-card";
-        card.dataset.active = String(point.id === activePointId);
-        card.innerHTML = `
-          <strong>${escapeHTML(point.nombre)}</strong>
-          <span>${escapeHTML(point.id)} · ${escapeHTML(point.categoria)}</span>
-          ${point.demo ? "<span>Ubicación por confirmar</span>" : ""}
-        `;
-        card.addEventListener("click", () => selectPoint(point.id));
-        return card;
-      }));
-    }
-
-    function selectPoint(id) {
-      activePointId = id;
-      const point = points.find(candidate => candidate.id === id);
-      if (!point) return;
-
-      info.innerHTML = `
-        <h2>${escapeHTML(point.nombre)}</h2>
-        <p>${escapeHTML(point.id)} · ${escapeHTML(point.categoria)}</p>
-        ${point.demo ? '<p class="notice">Ubicación por confirmar</p>' : ''}
-        <a class="link-button" href="problema.html?id=${point.problema}">Ver resultados del problema</a>`;
-      if (coordsMode) document.querySelector("#target").value = id;
-      renderAll();
-      if (!coordsMode) info.querySelector("a").focus();
-    }
-
-    function markerIcon(point) {
-      const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
-      text.textContent = categories.get(point.categoria)[2];
-      return text;
-    }
-
-    function matches(point) {
-      return activeCategory === "todas" || activeCategory === point.categoria;
-    }
-
-    function setupCoordinates() {
-      const target = document.querySelector("#target");
-      const output = document.querySelector("#position");
-      const copy = document.querySelector("#copy");
-      const status = document.querySelector("#copy-status");
-      document.querySelector("#coords").hidden = false;
-      for (const point of points) target.add(new Option(point.nombre + " · " + point.id, point.id));
-      target.onchange = () => { output.value = ""; copy.disabled = true; status.textContent = ""; };
-      svg.addEventListener("click", event => {
-        const marker = event.target.closest(".marker");
-        const id = marker?.dataset.id || target.value;
-        const point = points.find(p => p.id === id);
-        if (!point) return;
-        target.value = id;
-        // Un marcador representa su centro, incluso al tocar el borde desde un móvil.
-        const screen = marker ? new DOMPoint(0, 0).matrixTransform(marker.getScreenCTM())
-          : new DOMPoint(event.clientX, event.clientY);
-        const local = screen.matrixTransform(svg.getScreenCTM().inverse());
-        output.value = JSON.stringify({ ...point, x: +local.x.toFixed(2), y: +local.y.toFixed(2) }, null, 2);
-        output.scrollTop = 0;
-        copy.disabled = false;
-        status.textContent = "x = " + local.x.toFixed(2) + ", y = " + local.y.toFixed(2);
-      }, true);
-      copy.onclick = async () => {
-        try {
-          await navigator.clipboard.writeText(output.value);
-          status.textContent = "Objeto JSON copiado.";
-        } catch {
-          output.select();
-          status.textContent = "Seleccionado. Usa la opción Copiar de tu dispositivo.";
-        }
-      };
-    }
-
-    function escapeHTML(value) {
-      return String(value).replace(/[&<>"']/g, character => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[character]));
-    }
-  </script>
+  <script defer src="campus-vista.js"></script>
+  <script defer src="simulacion.js"></script>
 </body>
 </html>
