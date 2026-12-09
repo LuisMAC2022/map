@@ -135,7 +135,15 @@ function showPlan(problem, data) {
   section("Modelo de Cálculo III", markdown(data.modelo));
   section("Alcance y límites", node("p", data.plan.alcance));
   section("Entrega prevista", node("p", data.plan.entrega));
-  section("Resultados y Colab", node("p", pending));
+  if (typeof data.colab === "string" && /^https:\/\/colab\.research\.google\.com\//.test(data.colab)) {
+    const link = node("a", "Abrir cuaderno en Google Colab");
+    link.href = data.colab;
+    const paragraph = node("p");
+    paragraph.append(link);
+    section("Resultados y Colab", paragraph);
+  } else {
+    section("Resultados y Colab", node("p", pending));
+  }
   renderMath();
 }
 

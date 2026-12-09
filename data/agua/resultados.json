@@ -5,6 +5,7 @@
     "pregunta": "¿Qué volumen de agua se acumula al llover en el tramo del pasillo que conecta el edificio A4 con el estacionamiento A?"
   },
   "modelo": "Se delimitará el tramo con desigualdades en el plano $xy$ y se modelará la elevación del terreno con dimensiones y profundidades aproximadas. El programa en Python calculará el volumen mediante una integral doble de la profundidad o una integral triple entre el suelo y el nivel del agua.",
+  "colab": "https://colab.research.google.com/drive/1F3D0682D0Qq-9KdVrEmY_Xzvt3Y-iVY3?usp=sharing",
   "plan": {
     "alcance": "Se considera un solo tramo y un escenario de acumulación. El análisis no incluye la red de drenaje ni predice lluvias.",
     "entrega": "Una calculadora en Python para estimar el volumen acumulado y una explicación de las dimensiones, profundidades y supuestos empleados."
