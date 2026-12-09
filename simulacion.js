@@ -453,10 +453,10 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", colors);
 new MutationObserver(colors).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 const ro = new ResizeObserver(resize); ro.observe($("map")); ro.observe(chart);
 
-let archivedPet = [];
+let referencePet = [];
 // propósito: publica el directorio PET correspondiente al escenario visible.
 function displayPetSites() {
-  const containers = active === "act" ? archivedPet : nodes.contPropP.map(([x, y], i) =>
+  const containers = active === "act" ? referencePet : nodes.contPropP.map(([x, y], i) =>
     ({ x, y, nombre: "Propuesta " + (i + 1) }));
   const cafes = nodes.cafes.map((c, i) => ({ x: c.p[0], y: c.p[1], nombre: "Cafetería " + (i + 1) }));
   vista.setPetSites([...cafes, ...containers].map(p => ({ x: p.x, y: p.y,
@@ -482,12 +482,12 @@ async function boot() {
   try {
     const [entradas, cafes, contenedores] = await Promise.all([
       window.CampusPuntos.entradas(), window.CampusPuntos.cafeterias(),
-      fetch("legacy/puntos.json").then(r => { if (!r.ok) throw new Error("Sin contenedores."); return r.json(); })
+      fetch("data/basura/contenedores.json").then(r => { if (!r.ok) throw new Error("Sin contenedores."); return r.json(); })
     ]);
     CFG.entradas = entradas;
     CFG.cafeterias = cafes.map(c => ({ n: c.nombre, p: [c.x, c.y], w: 1 }));
-    archivedPet = contenedores.filter(p => p.categoria === "Contenedor de PET" && Number.isFinite(p.x) && Number.isFinite(p.y));
-    CFG.contenedoresActuales = archivedPet.map(p => [p.x, p.y]);
+    referencePet = contenedores.filter(p => p && Number.isFinite(p.x) && Number.isFinite(p.y));
+    CFG.contenedoresActuales = referencePet.map(p => [p.x, p.y]);
     if (!CFG.contenedoresActuales.length) throw new Error("Sin contenedores.");
     buildGrid(img);
     conectarRejilla(snap(CFG.parada));

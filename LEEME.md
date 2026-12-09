@@ -4,8 +4,7 @@ Desde la raíz, ejecuta `python3 -m http.server` y abre el mapa en
 `http://localhost:8000/`. Para capturar coordenadas usa `?coords=1`.
 
 Descomprime `entrega_<id>.zip` dentro de `data/<id>/` y recarga. Los puntos del
-problema de basura usan la categoría `Contenedores de PET`. El mapa base se comparte con los
-proyectos archivados en `legacy/`.
+problema de basura usan la categoría `Contenedores de PET`.
 
 Las fichas iniciales de agua, PET y estacionamiento describen el plan de
 trabajo. La entrega final sustituye el `resultados.json` de su carpeta.
@@ -46,5 +45,25 @@ siguen accesibles desde cada capa. Las URL antiguas `simulacion.html` y
 La película y la simulación comparten las cuatro entradas de
 `data/simulacion/entradas.json` (dos de peatones y dos de autos, invisibles)
 y las cafeterías de `data/basura/cafeterias.json`. PET muestra el escenario
-de referencia de `legacy/puntos.json` o el propuesto. Las tasas, rutas y
+de referencia de `data/basura/contenedores.json` o el propuesto. Las tasas, rutas y
 ubicaciones propuestas son ilustrativas, no mediciones.
+
+## Migrar a otro repositorio
+
+Copia el contenido de esta rama, sin la carpeta `.git`. Para no llevar el
+historial ni los archivos archivados del repositorio original, descarga el
+ZIP de la rama o exporta un ZIP con este comando:
+
+```sh
+git archive --format=zip -o acatlan-sitio.zip dot/migracion
+```
+
+Coloca los archivos extraídos (incluido `index.html`) en la raíz del
+repositorio de destino. Si usas GitHub Pages, configura ese repositorio para
+publicar desde la raíz de la rama que elijas. No hay compilación ni dependencias
+que instalar. Conserva `data/`, `herramientas/`, el SVG del campus y
+`vendor/katex/`: el sitio los usa para la simulación, el generador y las fórmulas.
+
+El sitio usa rutas relativas y funciona tanto en la raíz de un dominio como
+bajo el nombre del repositorio. Se conservan los enlaces a las antiguas rutas
+del generador, la simulación y el mapa PET; los proyectos archivados no se copian.
