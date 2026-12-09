@@ -26,3 +26,10 @@ mapa hace llegar a alguien más.
 - `capas.js`: en cada `problema.html`, cuatro capas que van de la idea (con un
   juguete interactivo de números ilustrativos) a la fórmula, su justificación
   y sus supuestos.
+
+## Herramientas
+
+Desde el panel del mapa, selecciona **Crear mapa de puntos** para abrir
+`herramientas/generador.html`. Puedes añadir puntos sobre el plano o escribir
+sus coordenadas, y exportar la imagen PNG o los nombres y las coordenadas X/Y
+en JSON. El enlace antiguo `generador.html` redirige a la nueva ubicación.
