@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Verificar el sitio | Cálculo III</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #183229; background: #f6f1e7; font: 1rem/1.5 system-ui, sans-serif; }
+    main { max-width: 70rem; margin: auto; padding: clamp(1rem, 5vw, 3rem); }
+    h1, h2 { font-family: Georgia, serif; line-height: 1.15; }
+    a { color: #195032; }
+    .tabla { overflow: auto; background: #fffdf8; border-radius: .75rem; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { padding: .7rem .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid #d9d3c4; }
+    td:first-child { overflow-wrap: anywhere; }
+    ul { margin: .2rem 0; padding-left: 1.3rem; }
+    button { min-height: 44px; font: inherit; color: white; background: #1f5b3a; border: 0; border-radius: .4rem; padding: .4rem .6rem; cursor: pointer; }
+    :focus-visible { outline: 3px solid #91601e; outline-offset: 2px; }
+    [data-estado="modificado"] td:nth-child(2), [data-estado="falta"] td:nth-child(2), [data-resultado="fallo"] { color: #8d3017; font-weight: 700; }
+    @media (max-width: 45rem) {
+      th, td { padding: .55rem .45rem; }
+    }
+  </style>
+  <script defer src="nucleo.js"></script>
+  <script defer src="puntos.js"></script>
+  <script defer src="problema.js"></script>
+  <script defer src="verificar.js"></script>
+</head>
+<body>
+<main>
+  <a href="index.html">← Volver al mapa</a>
+  <h1>Verificar el sitio</h1>
+  <p>Compara los archivos con el respaldo y comprueba las funciones que usa el sitio.</p>
+  <p id="estado" role="status">Verificando. Si este mensaje no cambia, ejecuta <code>python3 herramientas/reparar.py</code>.</p>
+  <h2>Archivos</h2>
+  <div class="tabla" tabindex="0" role="region" aria-label="Estado de archivos">
+    <table>
+      <thead><tr><th scope="col">Archivo</th><th scope="col">Estado</th><th scope="col">Diagnóstico y respaldo</th></tr></thead>
+      <tbody id="archivos"></tbody>
+    </table>
+  </div>
+  <h2>Pruebas de contrato</h2>
+  <ul id="contratos"></ul>
+</main>
+</body>
+</html>
