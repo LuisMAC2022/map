@@ -33,3 +33,13 @@ Desde el panel del mapa, selecciona **Crear mapa de puntos** para abrir
 `herramientas/generador.html`. Puedes añadir puntos sobre el plano o escribir
 sus coordenadas, y exportar la imagen PNG o los nombres y las coordenadas X/Y
 en JSON. El enlace antiguo `generador.html` redirige a la nueva ubicación.
+
+## Simulación de un día en Acatlán
+
+La escena «Llegan los demás» enlaza a `simulacion.html`: reloj, flujos
+peatonales y vehiculares, estacionamiento, PET y lluvia. La película y la
+simulación comparten las cuatro entradas de `data/simulacion/entradas.json`
+(dos para peatones y dos para autos, sin marcadores ni etiquetas) y las
+cafeterías de `data/basura/cafeterias.json`. El panel interactivo usa los
+contenedores de referencia de `legacy/puntos.json`. Las tasas, rutas
+aproximadas y ubicaciones propuestas son ilustrativas, no mediciones.

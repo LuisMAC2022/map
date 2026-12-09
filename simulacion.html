@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Simulación · Un día en Acatlán</title>
+<style>
+/* VOICE everyday-academic: the project's own map site, made to be projected
+   IDEA a campus day played back: every dot is a group of people following the models
+   PICTURE the vector campus map with live dots, buses, cars, bottles and a puddle
+   COLOUR the map's own white/pink/sky, ink #183229, Directo violet, forest, slate, ochre, water blue
+   TYPE Georgia display + system sans, as in the project site
+   LAYOUT laptop: map left, clock and counters right, rate chart under the map; phone: title, map, counters, chart */
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#121916);--panel:light-dark(#fffdf8,#1b2420);--ink:light-dark(#183229,#e9efe9);--muted:light-dark(#59665d,#a9b6ad);--line:light-dark(#d9d3c4,#34413a);--forest:#1f5b3a;--directo:#583e98;--peaton:#1f7a4c;--auto:#384450;--ochre:#c08a3a;--agua:#11638c;--clay:#b4532f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{max-width:1320px;margin-inline:auto;padding-block:20px 28px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px;margin-bottom:14px}
+h1{font:700 clamp(30px,4.4vw,46px)/1.05 Georgia,"Times New Roman",serif;letter-spacing:-.02em;margin:0}
+header p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"map" "side" "chart";gap:14px}
+@media(min-width:1000px){.layout{grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"map side" "chart side";align-items:start}}
+.map{grid-area:map}aside{grid-area:side}.chart{grid-area:chart}
+.map{position:relative;aspect-ratio:1448/1086;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fdfdfd}
+.map img,.map canvas{position:absolute;inset:0;width:100%;height:100%}
+.caption{position:absolute;left:12px;bottom:12px;max-width:min(30em,calc(100% - 24px));padding:8px 12px;border-radius:10px;background:rgba(24,50,41,.88);color:#fff;font-size:15px;line-height:1.35;transition:opacity .4s}
+.caption:empty{opacity:0}
+@media(max-width:600px){.caption{left:8px;bottom:8px;font-size:13px;padding:5px 9px;max-width:calc(100% - 16px)}}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:#59665d;font-size:15px}
+aside{display:grid;gap:12px;align-content:start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.clock{font:700 56px/1 Georgia,serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.clock small{display:block;font:14px/1.4 system-ui,sans-serif;color:var(--muted);letter-spacing:0;margin-top:4px}
+.stats{display:grid;gap:9px;margin:0}
+.stat{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:2px 8px;align-items:baseline}
+.stat dt{grid-column:2;font-size:14px;color:var(--muted)}
+.stat dd{grid-column:3;margin:0;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat i{grid-row:1;width:10px;height:10px;border-radius:50%;background:var(--c);align-self:center}
+.stat .sub{grid-column:2/4;font-size:13px;color:var(--muted)}
+.meter{grid-column:2/4;height:6px;border-radius:3px;background:color-mix(in srgb,var(--auto) 18%,transparent);overflow:hidden}
+.meter b{display:block;height:100%;width:0;background:var(--auto)}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+button,select{font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:8px 11px;min-height:40px;cursor:pointer}
+a{color:var(--ink)}
+button:hover,select:hover{border-color:var(--forest)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+#play{background:var(--forest);border-color:var(--forest);color:#fff;font-weight:700;min-width:7.5em}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:38px}
+.seg button[aria-pressed=true]{background:var(--forest);color:#fff}
+.check{display:flex;gap:6px;align-items:center;font-size:14px}
+.check input{width:18px;height:18px}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.chart h2{font-size:15px;margin:0 0 2px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--muted);margin-bottom:6px}
+.legend span::before{content:"";display:inline-block;width:14px;height:3px;border-radius:2px;background:var(--c);vertical-align:middle;margin-right:6px}
+.fig{position:relative;height:150px}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.notes{margin-top:14px;font-size:14px;color:var(--muted);display:grid;gap:4px;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr))}
+.notes p{margin:0}
+.notes b{color:var(--ink)}
+</style>
+</head>
+<body>
+<main class="band">
+  <p><a href="index.html#jornada">← Volver a la presentación</a></p>
+  <header>
+    <div>
+      <h1>Un día en la FES Acatlán</h1>
+      <p>Llegadas, estacionamiento, basura y agua en una sola simulación · Proyecto final de Cálculo III</p>
+    </div>
+  </header>
+  <div class="layout">
+      <div class="map" id="map">
+        <img id="base" src="mapa_vectorizado.svg" alt="Mapa isométrico de la FES Acatlán">
+        <canvas id="scene" aria-hidden="true"></canvas>
+        <div class="loading" id="loading" role="status">Calculando rutas peatonales…</div>
+        <p class="caption" id="caption" aria-live="polite"></p>
+      </div>
+    <section class="chart" aria-labelledby="chart-title">
+        <h2 id="chart-title">Tasa de llegadas λ(t) y ocupación del estacionamiento</h2>
+        <div class="legend">
+          <span style="--c:var(--directo)">FES Directo (personas/h)</span>
+          <span style="--c:var(--peaton)">A pie, ambas entradas</span>
+          <span style="--c:var(--auto)">En auto (personas/h)</span>
+          <span style="--c:var(--clay)">Estacionamiento ocupado (%)</span>
+        </div>
+        <div class="fig"><canvas id="chart"></canvas></div>
+    </section>
+    <aside aria-label="Estado de la simulación">
+      <div class="clock" id="clock">06:00<small id="phase">Antes de las primeras clases</small></div>
+      <dl class="stats">
+        <div class="stat" style="--c:var(--ink)"><i></i><dt>Personas en el campus</dt><dd id="s-campus">0</dd></div>
+        <div class="stat" style="--c:var(--directo)"><i></i><dt>Bajan del FES Directo</dt><dd id="s-directo">0</dd><span class="sub" id="s-bus">Sin autobuses todavía</span></div>
+        <div class="stat" style="--c:var(--peaton)"><i></i><dt>Entran a pie</dt><dd id="s-peaton">0</dd></div>
+        <div class="stat" style="--c:var(--auto)"><i></i><dt>Estacionamiento</dt><dd id="s-park">0 %</dd><div class="meter"><b id="s-meter"></b></div><span class="sub" id="s-rech">Ningún auto sin lugar</span></div>
+        <div class="stat" style="--c:var(--ochre)"><i></i><dt>Botellas PET depositadas</dt><dd id="s-pet">0</dd><span class="sub" id="s-dist"></span></div>
+        <div class="stat" style="--c:var(--agua)"><i></i><dt>Agua estancada (A4)</dt><dd id="s-agua">0.0 m³</dd></div>
+      </dl>
+      <div class="controls">
+        <button id="play" type="button">Pausar</button>
+        <select id="speed" aria-label="Velocidad"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+        <button id="reset" type="button">Reiniciar</button>
+      </div>
+      <div class="controls">
+        <span style="font-size:14px">Contenedores</span>
+        <div class="seg" role="group" aria-label="Contenedores de PET">
+          <button type="button" id="c-act" aria-pressed="true">De referencia</button>
+          <button type="button" id="c-prop" aria-pressed="false">Propuestos</button>
+        </div>
+        <label class="check"><input type="checkbox" id="rain" checked> Lluvia por la tarde</label>
+      </div>
+    </aside>
+  </div>
+  <div class="notes">
+    <p><b>Llegadas.</b> λ(t) es una suma de campanas antes de cada inicio de clase. Cada autobús baja N ~ Poisson(∫λ dt) personas acumuladas desde el anterior.</p>
+    <p><b>Contenedores.</b> El propuesto minimiza Σ wᵢ‖x − cᵢ‖²: ∇ = 0 da el centroide ponderado de sus cafeterías.</p>
+    <p><b>Agua.</b> dV/dt = A·r(t) − b·V, con lluvia r(t) supuesta. Escenario hipotético.</p>
+    <p><b>Supuestos.</b> 1 punto ≈ 10 personas, 1 cuadro ≈ 10 autos. Las entradas usan el mapa del equipo y no tienen marcadores. Las cafeterías y los contenedores son referencias del problema de PET; la caminata no está a escala del reloj.</p>
+  </div>
+</main>
+<script defer src="campus-puntos.js"></script>
+<script defer src="simulacion.js"></script>
+</body>
+</html>

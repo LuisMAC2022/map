@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "mapa": {
+    "archivo": "mapa_vectorizado.svg",
+    "ancho": 1448,
+    "alto": 1086,
+    "origen": "superior-izquierdo",
+    "unidades": "px"
+  },
+  "puntos": [
+    {
+      "nombre": "Entrada principal",
+      "x": 212,
+      "y": 343
+    },
+    {
+      "nombre": "Entrada secundaria",
+      "x": 1091,
+      "y": 805
+    },
+    {
+      "nombre": "Entrada estacionamiento 1",
+      "x": 741,
+      "y": 52
+    },
+    {
+      "nombre": "Entrada estacionamiento 2",
+      "x": 1335,
+      "y": 659
+    }
+  ]
+}

@@ -39,6 +39,9 @@
   };
   const ORDER = ["fes_directo", "estacionamiento", "basura", "agua"];
   const ENTRY = { x: -30, y: 440 };
+  let entradasPeatonales = [ENTRY], entradasVehiculares = [{ x: 1030, y: 165 }];
+  let cafeterias = [];
+  const pick = puntos => puntos[Math.floor(Math.random() * puntos.length)];
 
   // Cada escena define encuadre, luz y hora. "zoom" es relativo a cubrir la pantalla.
   const shots = {
@@ -86,7 +89,19 @@
   const tasks = [
     mapImg.decode ? mapImg.decode().catch(() => waitImage(mapImg)) : waitImage(mapImg),
     fetch("puntos.json").then(r => r.ok ? r.json() : Promise.reject(r.status)),
-    typeof loadDeliveries === "function" ? loadDeliveries() : Promise.reject("sin entregas.js")
+    typeof loadDeliveries === "function" ? loadDeliveries() : Promise.reject("sin entregas.js"),
+    window.CampusPuntos ? window.CampusPuntos.entradas().then(data => {
+      entradasPeatonales = data.peatonales;
+      entradasVehiculares = data.vehiculares;
+      Object.assign(ENTRY, data.peatonales[0]);
+      if (scene === "titulo" || scene === "llegada") {
+        hero.x = ENTRY.x; hero.y = ENTRY.y;
+        if (scene === "llegada") hero.path = curve(ENTRY, heroSpot(scene));
+        if (quiet) settleInstantly();
+      }
+      frame(true);
+    }) : Promise.resolve(),
+    window.CampusPuntos ? window.CampusPuntos.cafeterias().then(data => { cafeterias = data; }) : Promise.resolve()
   ];
   let settled = 0;
   tasks.forEach(task => task.finally(() => {
@@ -300,17 +315,16 @@
       acc += rate * dt;
       while (acc >= 1 && n < (loose ? 999 : 46) && agents.length < 230) {
         acc--; n++;
-        const start = Math.random() < .7
-          ? { x: -20, y: 395 + Math.random() * 90 }
-          : { x: F.x - 120 + Math.random() * 60, y: F.y + 140 + Math.random() * 60 };
+        const start = loose ? pick(entradasPeatonales) : ENTRY;
         const spot = { x: F.x + gauss() * 16, y: F.y + 8 + gauss() * 10 };
         const a = makeAgent({ ...start, r: 2.6, color: "#d8ccff", speed: 30 + Math.random() * 20 });
         a.path = curve(start, spot);
         if (loose) {
           // En la simulación completa, cada quien sigue hacia su destino del día.
           const goals = [places.basura, places.agua, { x: 640, y: 420 }, { x: 900, y: 560 }, { x: 560, y: 300 }];
-          const g = goals[Math.floor(Math.random() * goals.length)];
-          a.path.push(...curve(spot, { x: g.x + gauss() * 30, y: g.y + gauss() * 22 }));
+          const cafe = cafeterias.length && Math.random() < .55 ? pick(cafeterias) : null;
+          const g = cafe || pick(goals);
+          a.path.push(...curve(spot, cafe ? g : { x: g.x + gauss() * 30, y: g.y + gauss() * 22 }));
           a.fadeOnArrive = true;
         }
       }
@@ -330,14 +344,16 @@
       acc += (loose ? .9 : 1.5) * dt;
       while (acc >= 1 && agents.length < 230) {
         acc--;
-        const start = { x: 1010 + Math.random() * 40, y: 150 + Math.random() * 30 };
+        const start = pick(entradasVehiculares);
         const free = slots.find(s => !s.taken);
         const car = makeAgent({ ...start, r: 3.4, color: "#ffcf8a", speed: 70, reveal: loose ? 0 : 30, shape: "car" });
         if (free) {
           free.taken = true;
-          car.path = [{ x: 900, y: 190 }, { x: E.x + 60, y: E.y - 10 }, free];
+          car.path = curve(start, { x: E.x + 60, y: E.y - 10 }).concat(free);
         } else {
-          car.path = [{ x: 900, y: 190 }, { x: E.x + 60, y: E.y - 10 }, { x: E.x - 30, y: E.y + 40 }, { x: E.x + 70, y: E.y + 60 }, { x: 980, y: 230 }, { x: 1080, y: 170 }];
+          const vuelta = { x: E.x + 70, y: E.y + 60 };
+          car.path = curve(start, { x: E.x + 60, y: E.y - 10 })
+            .concat([{ x: E.x - 30, y: E.y + 40 }, vuelta], curve(vuelta, start));
           car.fadeOnArrive = true;
           car.el.classList.add("searching");
         }
@@ -354,7 +370,7 @@
       while (acc >= 1 && agents.length < 230) {
         acc--;
         const ang = Math.random() * Math.PI * 2, dist = 60 + Math.random() * 70;
-        const from = { x: P.x + Math.cos(ang) * dist, y: P.y + Math.sin(ang) * dist * .6 };
+        const from = cafeterias.length ? pick(cafeterias) : { x: P.x + Math.cos(ang) * dist, y: P.y + Math.sin(ang) * dist * .6 };
         const short = !loose && dropped < 9 && Math.random() < .28;
         const k = short ? .45 + Math.random() * .2 : 1;
         const to = { x: from.x + (P.x - from.x) * k, y: from.y + (P.y - from.y) * k };
@@ -548,7 +564,7 @@
     const rect = stage.getBoundingClientRect();
     const x = (event.clientX - rect.left - cam.tx) / cam.s;
     const y = (event.clientY - rect.top - cam.ty) / cam.s;
-    const start = { x: -20, y: 400 + Math.random() * 80 };
+    const start = pick(entradasPeatonales);
     const a = makeAgent({ ...start, r: 4, color: "#fff6dc", speed: 90 });
     a.el.classList.add("guest");
     a.path = curve(start, { x, y });
